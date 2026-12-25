@@ -1,0 +1,79 @@
+name: Renovar los datos
+
+on:
+  schedule:
+    # Hora UTC. GitHub puede retrasarla; da igual, porque el programa solo lee lo que toca ese día.
+    - cron: '37 3 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      aceptar:
+        description: Publicar aunque una cifra cambie mucho. Solo si la has comprobado en su fuente.
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  renovar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Comprobar los datos y el programa
+        run: python3 pruebas.py
+      - name: Leer OpenAlex y scite
+        if: github.event_name != 'push'
+        run: python3 actualizar.py ${{ inputs.aceptar && '--aceptar' || '' }}
+      - name: Guardar las cifras nuevas
+        if: github.event_name != 'push'
+        run: |
+          python3 pruebas.py
+          git config user.name "CV, renovación de datos"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Cifras del $(TZ=Europe/Madrid date +%F)"
+            git push
+          fi
+      - name: Avisar si una cifra no cuadra o una fuente no responde
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITULO: Una cifra del CV necesita que la mires
+        run: |
+          test -s avisos.md || exit 0
+          abiertas=$(gh issue list --state open --json title --jq 'map(select(.title == env.TITULO)) | length')
+          if [ "$abiertas" = 0 ]; then
+            { echo "La web conserva las cifras anteriores."; echo; cat avisos.md; echo
+              echo "Si la cifra nueva es correcta: Actions, «Renovar los datos», Run workflow, y marca la casilla. Después, cierra esta incidencia."; } > cuerpo.md
+            gh issue create --title "$TITULO" --body-file cuerpo.md
+          fi
+      - name: Preparar lo que se publica
+        run: mkdir _site && cp index.html datos.json _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    needs: renovar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4
