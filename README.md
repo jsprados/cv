@@ -8,7 +8,7 @@ La tabla de indicadores de <https://w3.ual.es/~jsprados/> lee sus cifras de [`da
 |---|---|---|
 | OpenAlex | `actualizar.py`, con su API pública | Un día |
 | scite | `actualizar.py`: suma los recuentos públicos de menciones de los DOI que hay en ORCID | Siete días |
-| Google Scholar | Lectura en el navegador del titular. A un programa le pide demostrar que no es un robot | Un mes |
+| Google Scholar | A mano. A un programa le pide demostrar que no es un robot | Cuando el titular quiera |
 | ResearchGate | A mano. Sus [condiciones](https://www.researchgate.net/terms-of-service) no permiten leerlo con programas, robots ni extensiones del navegador | Cuando el titular quiera |
 | Web of Science y Scopus | A mano | Cuando el titular quiera |
 
@@ -24,7 +24,7 @@ Cada fila lleva la fecha de su lectura. Una cifra más antigua que su fila lleva
 
 ## Qué pasa si algo falla
 
-- Si una cifra cambia más de lo normal, no se publica: se queda la anterior y se abre una incidencia en este repositorio.
+- Si una cifra cambia más de lo normal, no se publica: se queda la anterior y se abre una incidencia en este repositorio, asignada al titular. Lo mismo si la renovación falla.
 - Si `datos.json` está mal escrito, `pruebas.py` detiene la publicación.
 - Si la página no puede leer `datos.json`, enseña las cifras que lleva escritas desde la última subida.
 - La página recibe solo números y fechas, y los escribe como texto. Nada de lo que haya aquí puede ejecutar código en ella.
