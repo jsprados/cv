@@ -1,0 +1,93 @@
+<!-- Indicadores que se renuevan solos. Datos y programa: https://github.com/jsprados/cv -->
+<script>
+(function () {
+  "use strict";
+  var DATOS = "https://jsprados.github.io/cv/datos.json";
+  var FILAS = {
+    wos: "webofscience.com/wos/author", scopus: "scopus.com/authid",
+    scholar: "scholar.google.com/citations", openalex: "openalex.org/authors/",
+    researchgate: "researchgate.net/profile/", scite: "scite.ai/users/"
+  };
+  var CAMPOS = ["documentos", "citas", "h", "otros"];
+  var seccion = document.getElementById("indicadores");
+  if (!seccion || !window.fetch) { return; }
+
+  function entero(n) { return typeof n === "number" && n >= 0 && n < 1e7 && Math.floor(n) === n; }
+  function dia(s) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(String(s)); return m ? m[3] + "/" + m[2] + "/" + m[1] : ""; }
+  function iso(s) { var m = /(\d\d)\/(\d\d)\/(\d{4})/.exec(String(s)); return m ? m[3] + "-" + m[2] + "-" + m[1] : ""; }
+  function miles(n, punto) { return String(n).replace(/\B(?=(\d{3})+$)/g, punto); }
+  function tramo(idioma, texto) {
+    var s = document.createElement("span"); s.lang = idioma; s.textContent = texto; return s;
+  }
+
+  // Escribe una cifra como texto y conserva la nota de la celda. Si es de otro dia, lo dice.
+  function escribir(celda, n, otroDia) {
+    var nota = celda.querySelector("small");
+    while (celda.firstChild) { celda.removeChild(celda.firstChild); }
+    if (n < 1000) { celda.appendChild(document.createTextNode(String(n))); }
+    else { celda.appendChild(tramo("es", miles(n, "."))); celda.appendChild(tramo("en", miles(n, ","))); }
+    if (otroDia) {
+      nota = nota || document.createElement("small");
+      nota.appendChild(document.createTextNode((nota.firstChild ? " " : "") + "(" + otroDia + ")"));
+    }
+    if (nota) { celda.appendChild(nota); }
+  }
+
+  // Todo o nada: una fila con un dato mal escrito, mas antiguo que el visible o futuro no se toca.
+  function fila(clave, d, limite) {
+    var enlace = seccion.querySelector('table a[href*="' + FILAS[clave] + '"]');
+    var tr = enlace && enlace.closest("tr");
+    if (!d || !tr || tr.cells.length !== 6 || !dia(d.fecha)) { return false; }
+    if (d.fecha < iso(tr.cells[5].textContent) || d.fecha > limite) { return false; }
+    if (!CAMPOS.every(function (c) { return d[c] === null || entero(d[c]); })) { return false; }
+    CAMPOS.forEach(function (c, i) {
+      var suya = (d.fechas || {})[c];
+      if (d[c] !== null) { escribir(tr.cells[i + 1], d[c], suya < d.fecha ? dia(suya) : ""); }
+    });
+    tr.cells[5].textContent = dia(d.fecha);
+    return true;
+  }
+
+  // La nota al pie de la tabla lleva fechas y tres cifras: se ponen de acuerdo con las filas.
+  function nota(hechas, i) {
+    var g = i.scholar || {}, r = i.researchgate || {}, de = g.desde || {};
+    var cambios = [
+      [/consultadas el \d\d\/\d\d\/\d{4}[^:]*:/, "consultadas en la fecha que indica cada fila:"],
+      [/retrieved \d\d\/\d\d\/\d{4}[^:]*:/, "retrieved on the date shown in each row:"]
+    ];
+    if (hechas.scholar && entero(de.anio) && entero(de.citas) && entero(de.h)) {
+      cambios.push(
+        [/Desde \d{4}, Google Scholar registra [\d.]+ citas e \u00edndice h \d+\./, "Desde " + de.anio +
+          ", Google Scholar registra " + miles(de.citas, ".") + " citas e \u00edndice h " + de.h + " (" + dia(g.fecha) + ")."],
+        [/Since \d{4}, Google Scholar records [\d,]+ citations and an h-index of \d+\./, "Since " + de.anio +
+          ", Google Scholar records " + miles(de.citas, ",") + " citations and an h-index of " + de.h + " (" + dia(g.fecha) + ")."]);
+    }
+    if (hechas.researchgate && entero(r.interes)) {
+      cambios.push(
+        [/El Research Interest Score de ResearchGate es [\d.]+\./,
+          "El Research Interest Score de ResearchGate es " + miles(r.interes, ".") + " (" + dia(r.fecha) + ")."],
+        [/The ResearchGate Research Interest Score is [\d,]+\./,
+          "The ResearchGate Research Interest Score is " + miles(r.interes, ",") + " (" + dia(r.fecha) + ")."]);
+    }
+    [].forEach.call(seccion.querySelectorAll("[lang]"), function (e) {
+      if (!/^(Fuentes|Sources), /.test(e.textContent)) { return; }
+      [].forEach.call(e.childNodes, function (n) {
+        if (n.nodeType !== 3) { return; }
+        cambios.forEach(function (c) { n.data = n.data.replace(c[0], function () { return c[1]; }); });
+      });
+    });
+  }
+
+  var corte = window.AbortController ? new AbortController() : null;
+  if (corte) { setTimeout(function () { corte.abort(); }, 8000); }
+  fetch(DATOS, { cache: "no-cache", credentials: "omit", referrerPolicy: "no-referrer", signal: corte ? corte.signal : undefined })
+    .then(function (r) { if (!r.ok) { throw new Error("HTTP " + r.status); } return r.json(); })
+    .then(function (d) {
+      var i = d.indicadores || {}, hechas = {}, alguna = false;
+      var limite = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+      Object.keys(FILAS).forEach(function (c) { hechas[c] = fila(c, i[c], limite); alguna = alguna || hechas[c]; });
+      if (alguna) { nota(hechas, i); }
+    })
+    .catch(function () { /* sin datos nuevos, quedan las cifras escritas en la pagina */ });
+})();
+</script>

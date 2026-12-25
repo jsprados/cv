@@ -1,0 +1,63 @@
+{
+  "nota": "Cifras de la tabla de indicadores de https://w3.ual.es/~jsprados/. «fecha» es el día de la lectura; «fechas», el de las cifras más antiguas que esa lectura.",
+  "indicadores": {
+    "wos": {
+      "documentos": 46,
+      "citas": 777,
+      "h": 13,
+      "otros": 100,
+      "fecha": "2026-12-25",
+      "via": "a mano"
+    },
+    "scopus": {
+      "documentos": 42,
+      "citas": 975,
+      "h": 14,
+      "otros": 906,
+      "fecha": "2026-12-24",
+      "via": "a mano"
+    },
+    "scholar": {
+      "documentos": 197,
+      "citas": 3902,
+      "h": 25,
+      "otros": 50,
+      "desde": {
+        "anio": 2021,
+        "citas": 2231,
+        "h": 22
+      },
+      "fecha": "2026-12-24",
+      "via": "navegador"
+    },
+    "openalex": {
+      "documentos": 174,
+      "citas": 2252,
+      "h": 20,
+      "otros": 35,
+      "fecha": "2026-12-25",
+      "via": "programa"
+    },
+    "researchgate": {
+      "documentos": 220,
+      "citas": 2212,
+      "h": 21,
+      "otros": 110483,
+      "interes": 2003,
+      "fecha": "2026-12-24",
+      "via": "a mano"
+    },
+    "scite": {
+      "documentos": 55,
+      "citas": 849,
+      "h": null,
+      "otros": 890,
+      "fecha": "2026-12-25",
+      "via": "programa",
+      "fechas": {
+        "documentos": "2026-12-12",
+        "otros": "2026-12-12"
+      }
+    }
+  }
+}
