@@ -32,10 +32,10 @@
     },
     "openalex": {
       "documentos": 174,
-      "citas": 2250,
+      "citas": 2252,
       "h": 20,
       "otros": 35,
-      "fecha": "2026-12-24",
+      "fecha": "2026-12-25",
       "via": "programa"
     },
     "researchgate": {
@@ -49,11 +49,15 @@
     },
     "scite": {
       "documentos": 55,
-      "citas": 848,
+      "citas": 849,
       "h": null,
       "otros": 890,
-      "fecha": "2026-12-12",
-      "via": "programa"
+      "fecha": "2026-12-25",
+      "via": "programa",
+      "fechas": {
+        "documentos": "2026-12-12",
+        "otros": "2026-12-12"
+      }
     }
   }
 }
