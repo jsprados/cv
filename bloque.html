@@ -20,17 +20,14 @@
     var s = document.createElement("span"); s.lang = idioma; s.textContent = texto; return s;
   }
 
-  // Escribe una cifra como texto y conserva la nota de la celda. Si es de otro dia, lo dice.
+  // Escribe una cifra como texto y conserva la nota de la celda. Si es de otro dia, lo dice debajo.
   function escribir(celda, n, otroDia) {
     var nota = celda.querySelector("small");
     while (celda.firstChild) { celda.removeChild(celda.firstChild); }
     if (n < 1000) { celda.appendChild(document.createTextNode(String(n))); }
     else { celda.appendChild(tramo("es", miles(n, "."))); celda.appendChild(tramo("en", miles(n, ","))); }
-    if (otroDia) {
-      nota = nota || document.createElement("small");
-      nota.appendChild(document.createTextNode((nota.firstChild ? " " : "") + "(" + otroDia + ")"));
-    }
     if (nota) { celda.appendChild(nota); }
+    if (otroDia) { nota = document.createElement("small"); nota.textContent = otroDia; celda.appendChild(nota); }
   }
 
   // Todo o nada: una fila con un dato mal escrito, mas antiguo que el visible o futuro no se toca.
