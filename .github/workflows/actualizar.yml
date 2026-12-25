@@ -30,34 +30,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: prueba-aviso
       - name: Comprobar los datos y el programa
         run: python3 pruebas.py
-      - name: Leer OpenAlex y scite
-        if: github.event_name != 'push'
-        run: python3 actualizar.py ${{ inputs.aceptar && '--aceptar' || '' }}
-      - name: Guardar las cifras nuevas
-        if: github.event_name != 'push'
-        run: |
-          python3 pruebas.py
-          git config user.name "CV, renovación de datos"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add datos.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Cifras del $(TZ=Europe/Madrid date +%F)"
-            git push
-          fi
-      - name: Preparar lo que se publica
-        run: mkdir _site && cp index.html datos.json _site/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
+      - run: echo '- Texto de prueba.' > avisos.md
       - name: Avisar si una cifra no cuadra o algo falla
         if: always() && github.event_name != 'push'
         env:
           GH_TOKEN: ${{ github.token }}
-          TITULO: Una cifra del CV necesita que la mires
+          TITULO: Prueba del aviso, no hay que hacer nada
           ESTADO: ${{ job.status }}
           EJECUCION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
@@ -70,13 +51,3 @@ jobs:
             echo "Si una cifra nueva es correcta: Actions, «Renovar los datos», Run workflow, con la casilla marcada. Después, cierra esta incidencia."; } > cuerpo.md
           gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$TITULO" -F body=@cuerpo.md -f "assignees[]=$GITHUB_REPOSITORY_OWNER" --jq .html_url
 
-  publicar:
-    needs: renovar
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.despliegue.outputs.page_url }}
-    steps:
-      - id: despliegue
-        uses: actions/deploy-pages@v4
