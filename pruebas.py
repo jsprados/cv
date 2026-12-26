@@ -3,17 +3,22 @@
 import copy
 import json
 import re
+import subprocess
 import unittest
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import actualizar as a
+import comparar as c
 
 AQUI = Path(__file__).resolve().parent
 DATOS = json.loads((AQUI / "datos.json").read_text(encoding="utf-8"))
 FUENTES = {"wos", "scopus", "scholar", "openalex", "researchgate", "scite"}
 CAMPOS = {"documentos", "citas", "h", "otros"}
+TOTALES = {"articulos", "libros", "capitulos", "comunicaciones", "comunicaciones_internacionales",
+           "proyectos", "proyectos_europeos", "proyectos_nacionales", "proyectos_andaluces", "proyectos_ip",
+           "contratos", "contratos_ip", "prestaciones", "prestaciones_ip"}
 
 
 class Datos(unittest.TestCase):
@@ -40,6 +45,18 @@ class Datos(unittest.TestCase):
                 self.assertLessEqual(set(f.get("fechas", {})), CAMPOS)
                 for suya in f.get("fechas", {}).values():
                     self.assertLess(date.fromisoformat(suya), date.fromisoformat(f["fecha"]))
+
+    def test_totales(self):
+        p = DATOS["produccion"]
+        self.assertEqual(set(p), TOTALES | {"fecha"})
+        self.assertLessEqual(date.fromisoformat(p["fecha"]), datetime.now(ZoneInfo("Europe/Madrid")).date())
+        for clave in TOTALES:
+            self.assertIs(type(p[clave]), int, clave)
+            self.assertTrue(0 < p[clave] < 10**4, clave)
+        self.assertEqual(p["proyectos"], p["proyectos_europeos"] + p["proyectos_nacionales"] + p["proyectos_andaluces"])
+        for parte, todo in (("comunicaciones_internacionales", "comunicaciones"), ("proyectos_ip", "proyectos"),
+                            ("contratos_ip", "contratos"), ("prestaciones_ip", "prestaciones")):
+            self.assertLessEqual(p[parte], p[todo], parte)
 
     def test_bloque(self):
         bloque = (AQUI / "bloque.html").read_text(encoding="utf-8")
@@ -107,6 +124,25 @@ class Programa(unittest.TestCase):
             raise AssertionError("no tocaba")
         self.renovar(scite=lee)
         self.assertEqual(self.d, self.antes)
+
+    def test_aviso_de_filas_a_mano(self):
+        for f in self.d["indicadores"].values():
+            f["fecha"] = "2026-12-25"
+        self.assertEqual(a.atrasadas(self.d, date(2027, 2, 8)), [])
+        self.assertEqual(len(a.atrasadas(self.d, date(2027, 2, 9))), 4)     # todas menos OpenAlex y scite
+
+    def test_comparar_con_lo_publicado(self):
+        self.assertEqual(c.estado("nueva", None, {"vieja"}), "falta subirlo")
+        self.assertEqual(c.estado("nueva", "nueva", {"vieja", "nueva"}), "al día")
+        self.assertEqual(c.estado("nueva", "vieja", {"vieja", "nueva"}), "falta subirlo")
+        self.assertEqual(c.estado("nueva", "otra", {"vieja", "nueva"}), "cambiado allí")
+        self.assertEqual(c.huella("a.html", b"uno\ndos\n"), c.huella("a.html", b"\xef\xbb\xbfuno\r\ndos"))
+        self.assertNotEqual(c.huella("a.png", b"uno\r\n"), c.huella("a.png", b"uno\n"))
+
+    @unittest.skipUnless((AQUI / ".git").exists(), "sin el historial de git")
+    def test_versiones_anteriores(self):
+        guardada = subprocess.run(["git", "show", "HEAD:web/index.html"], cwd=AQUI, capture_output=True, check=True).stdout
+        self.assertIn(c.huella("index.html", guardada), c.anteriores("index.html"))
 
     def test_doi_ajenos_y_repetidos(self):
         ident = lambda v, r="self": {"external-id-type": "doi", "external-id-value": v, "external-id-relationship": r}

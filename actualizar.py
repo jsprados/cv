@@ -8,7 +8,8 @@ va a avisos.md, con el que el flujo de GitHub abre una incidencia. Con --aceptar
 publica igualmente, después de haberla comprobado en la fuente.
 
 No lee Google Scholar (a un programa le pide demostrar que no es un robot) ni
-ResearchGate (sus condiciones lo prohíben). Esas filas no se tocan aquí.
+ResearchGate (sus condiciones lo prohíben). Esas filas no se tocan aquí: solo avisa
+cuando llevan demasiado tiempo sin cambiarse a mano.
 """
 import json
 import sys
@@ -26,6 +27,7 @@ AQUI = Path(__file__).resolve().parent
 
 CADA = {"openalex": 1, "scite": 7}        # días entre lecturas
 ALERTA = {"openalex": 10, "scite": 21}    # días sin lectura a partir de los que se avisa
+A_MANO = 45                               # lo mismo, para las fuentes que se cambian a mano
 # Cambio normal entre dos lecturas: mínimo = previo * baja - resta; máximo = previo * sube + suma
 MARGEN = {
     "documentos": (0.85, 0, 1.20, 10),
@@ -126,7 +128,8 @@ def renovar(datos, hoy, lectores=None, aceptar=False):
             continue
         raros = [] if aceptar else cambios_raros(ficha, ahora)
         if raros:
-            avisos.append(f"{fuente}: cambio fuera de lo normal ({'; '.join(raros)}); sigue la cifra del {ficha['fecha']}")
+            avisos.append(f"{fuente}: cambio fuera de lo normal ({'; '.join(raros)}); sigue la cifra del {ficha['fecha']}. "
+                          "Si la nueva es correcta: Actions, «Renovar los datos», Run workflow, con la casilla marcada.")
             continue
         # Las cifras que esta lectura no trae conservan su propia fecha.
         fechas = dict(ficha.get("fechas", {}))
@@ -145,11 +148,23 @@ def renovar(datos, hoy, lectores=None, aceptar=False):
     return hecho, avisos
 
 
+def atrasadas(datos, hoy):
+    """Avisos de las filas que se cambian a mano y llevan demasiado tiempo igual."""
+    avisos = []
+    for fuente, ficha in datos["indicadores"].items():
+        dias = (hoy - date.fromisoformat(ficha["fecha"])).days
+        if fuente not in LECTORES and dias > A_MANO:
+            avisos.append(f"{fuente}: la cifra es del {ficha['fecha']}, hace {dias} días, y la página ya lo dice. "
+                          "Se cambia a mano en datos.json, con su fecha.")
+    return avisos
+
+
 def main():
     fichero = AQUI / "datos.json"
     datos = json.loads(fichero.read_text(encoding="utf-8"))
     hoy = datetime.now(ZoneInfo("Europe/Madrid")).date()
     hecho, avisos = renovar(datos, hoy, aceptar="--aceptar" in sys.argv[1:])
+    avisos += atrasadas(datos, hoy)
     fichero.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (AQUI / "avisos.md").write_text("".join(f"- {a}\n" for a in avisos), encoding="utf-8")
     print("\n".join(hecho + [f"AVISO, {a}" for a in avisos]))

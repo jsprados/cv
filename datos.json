@@ -1,5 +1,22 @@
 {
-  "nota": "Cifras de la tabla de indicadores de https://w3.ual.es/~jsprados/. «fecha» es el día de la lectura; «fechas», el de las cifras más antiguas que esa lectura.",
+  "nota": "Cifras de https://w3.ual.es/~jsprados/. «fecha» es el día de la lectura; «fechas», el de las cifras más antiguas que esa lectura. «produccion» son los totales del historial académico, y su «fecha», el día en que se contaron.",
+  "produccion": {
+    "fecha": "2026-12-26",
+    "articulos": 52,
+    "libros": 28,
+    "capitulos": 63,
+    "comunicaciones": 149,
+    "comunicaciones_internacionales": 59,
+    "proyectos": 51,
+    "proyectos_europeos": 10,
+    "proyectos_nacionales": 18,
+    "proyectos_andaluces": 23,
+    "proyectos_ip": 4,
+    "contratos": 26,
+    "contratos_ip": 7,
+    "prestaciones": 4,
+    "prestaciones_ip": 2
+  },
   "indicadores": {
     "wos": {
       "documentos": 46,
@@ -19,16 +36,19 @@
     },
     "scholar": {
       "documentos": 197,
-      "citas": 3902,
-      "h": 25,
+      "citas": 3909,
+      "h": 26,
       "otros": 50,
       "desde": {
         "anio": 2021,
-        "citas": 2231,
+        "citas": 2236,
         "h": 22
       },
-      "fecha": "2026-12-24",
-      "via": "a mano"
+      "fecha": "2026-12-25",
+      "via": "a mano",
+      "fechas": {
+        "documentos": "2026-12-24"
+      }
     },
     "openalex": {
       "documentos": 175,
