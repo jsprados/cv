@@ -27,7 +27,7 @@ TIENEN_QUE_ESTAR = [
     "Editor-in-Chief (director) entre 2012 y 2014", "Web Editor (1999-2004) y Deputy Editor (subdirector, 2004-2011)",
     "Associate Editor de <i>Frontiers in Human Dynamics</i> desde 2024",
     "Presidente de la Asociación Andaluza de Sociología (2022-2026)",
-    "Fernández-Prados, J. S.", "0000-0002-7419-3998", "https://osf.io/v3rhn/", "https://scholarlyindex.com/scholar/SI-8b6b501c6109a0b6",
+    "Fernández-Prados, J. S.", "0000-0002-7419-3998", "https://osf.io/v3rhn/", "https://www.iralis.org/#autor/22674", "https://scholarlyindex.com/scholar/SI-8b6b501c6109a0b6",
 ]
 NO_PUEDEN_VOLVER = [
     "Sociedad civil y cambio social", "Indaliano", "TG10", "718-731", "Centro de Estudios sobre Migraciones",
