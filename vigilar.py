@@ -148,7 +148,7 @@ def scholarly():
 
 
 def osf():
-    totales = {n: pedir(OSF + p + "/")["meta"]["total"] for n, p in
+    totales = {n: len(pedir(f"{OSF}{p}/?page%5Bsize%5D=100")["data"]) for n, p in
                (("proyectos", "nodes"), ("registros", "registrations"), ("preprints", "preprints"))}
     print("OSF: " + ", ".join(f"{v} {k}" for k, v in totales.items()))
     return [f"OSF tiene ya {v} {k} a la vista: quizá convenga decirlo en la página" for k, v in totales.items() if v]

@@ -412,6 +412,10 @@ class Vigilar(unittest.TestCase):
         vence = date.fromisoformat(v.CADUCA[0][0])
         self.assertEqual([len(v.caducidades(vence - timedelta(days=n))) for n in (15, 14, 0, -1)], [0, 1, 1, 0])
 
+    def test_osf(self):
+        with patch.object(v, "pedir", lambda url: {"data": [{}, {}] if "/nodes/" in url else []}), redirect_stdout(StringIO()):
+            self.assertEqual(v.osf(), ["OSF tiene ya 2 proyectos a la vista: quizá convenga decirlo en la página"])
+
     def test_una_fuente_caida_no_impide_las_demas(self):
         def cae(*_, **__):
             raise OSError("sin conexión")
