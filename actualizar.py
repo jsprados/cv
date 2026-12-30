@@ -11,6 +11,7 @@ Uso:  python3 actualizar.py [--aceptar]
   citas      citas en OpenAlex de cada publicación de la página             cada semana
   riual      obras en el repositorio, sus descargas y sus identificadores   cada semana
   datacite   conjuntos de datos y presentaciones con DOI                    cada semana
+  wos        documentos, citas e h de la Core Collection                    cada semana, si hay clave
 
 Una cifra que cambia más de lo normal no se publica: se queda la anterior y el motivo
 va a avisos.md, con el que el flujo de GitHub abre una incidencia. Con --aceptar se
@@ -18,10 +19,12 @@ publica igualmente, después de haberla comprobado en la fuente. Los trabajos nu
 a nuevas.md, para que el titular lo sepa.
 
 No lee Google Scholar (a un programa le pide demostrar que no es un robot), ResearchGate
-(sus condiciones lo prohíben), Web of Science ni Scopus (piden sesión o clave). Esas filas
-no se tocan aquí: solo avisa cuando llevan demasiado tiempo sin cambiarse a mano.
+(sus condiciones lo prohíben) ni Scopus (pide sesión o clave). Esas filas no se tocan aquí:
+solo avisa cuando llevan demasiado tiempo sin cambiarse a mano. Web of Science se lee con la
+clave de la Starter API que haya en WOS_API_KEY; sin ella, es una fila más de las de a mano.
 """
 import json
+import os
 import re
 import sys
 import time
@@ -38,6 +41,7 @@ from zoneinfo import ZoneInfo
 
 ORCID = "0000-0002-7419-3998"
 OPENALEX = "A5086168356"
+WOS = "C-4922-2011"
 SEMANTIC = "113007102"
 RIUAL = "546239f6-e0d1-47f2-9c0b-173edd56bef4"
 ATLAS = "10.5281/zenodo.25206360"
@@ -48,7 +52,7 @@ FIRMA = "Fernández-Prados, J. S."
 AGENTE = "cv-jsprados/1.0 (+https://github.com/jsprados/cv)"
 AQUI = Path(__file__).resolve().parent
 
-CADA = {"openalex": 1, "orcid": 1, "webs": 1, "semantic": 7, "scite": 7, "citas": 7, "riual": 7, "datacite": 7}
+CADA = {"openalex": 1, "orcid": 1, "webs": 1, "semantic": 7, "scite": 7, "citas": 7, "riual": 7, "datacite": 7, "wos": 7}
 ALERTA = {1: 10, 7: 21}     # días sin lectura a partir de los que se avisa, según cada cuánto toca
 A_MANO = 45                 # lo mismo, para las fuentes que se cambian a mano
 PLAZO = 240                 # segundos para leer cada fuente: una muy lenta no debe dejar sin leer las demás
@@ -73,9 +77,9 @@ PREPRINTS = ("10.21203/", "10.20944/", "10.2139/", "10.31234/", "10.31235/", "10
 fin = float("inf")          # hasta cuándo se puede pedir; lo pone renovar() antes de cada fuente
 
 
-def pedir(url, cuerpo=None, json_=True):
+def pedir(url, cuerpo=None, json_=True, mas=None):
     """Devuelve lo que responde una dirección. Repite dos veces los fallos pasajeros; el resto sale tal cual."""
-    cabeceras = {"User-Agent": AGENTE, "Accept": "application/json" if json_ else "*/*"}
+    cabeceras = {"User-Agent": AGENTE, "Accept": "application/json" if json_ else "*/*", **(mas or {})}
     datos = None
     if cuerpo is not None:
         cabeceras["Content-Type"] = "application/json"
@@ -167,6 +171,30 @@ def leer_semantic():
         "h": autor["hIndex"],
         "otros": sum(p.get("influentialCitationCount") or 0 for p in papeles),
     }
+
+
+def leer_wos():
+    """Documentos, citas e h en la Core Collection, con la Starter API de Clarivate.
+
+    La API no da el total de registros del perfil («otros»): esa cifra sigue a mano, con su fecha.
+    El h se calcula aquí con las citas de cada documento.
+    """
+    clave = {"X-ApiKey": os.environ["WOS_API_KEY"].strip()}
+    citas, total, hoja = {}, 1, 0
+    while len(citas) < total:
+        hoja += 1
+        r = pedir(f"https://api.clarivate.com/apis/wos-starter/v1/documents?db=WOS&q={quote(f'AI=({WOS})')}&limit=50&page={hoja}", mas=clave)
+        total = r["metadata"]["total"]
+        antes = len(citas)
+        for d in r["hits"]:
+            citas[d["uid"]] = next((c.get("count") for c in d.get("citations") or [] if c.get("db") == "WOS"), None)
+        if len(citas) == antes:
+            raise ValueError(f"Web of Science anuncia {total} documentos y entrega {antes}")
+        time.sleep(1)    # el plan gratuito admite una petición por segundo
+    if None in citas.values():
+        raise ValueError("faltan las citas de algún documento: el plan «Free Trial» no las da, hace falta el «Institutional Member»")
+    orden = sorted(citas.values(), reverse=True)
+    return {"documentos": len(orden), "citas": sum(orden), "h": sum(n >= i for i, n in enumerate(orden, 1)), "via": "programa"}
 
 
 def dois_de(obra, relacion="self"):
@@ -353,6 +381,8 @@ def leer_webs():
 
 LECTORES = {"openalex": leer_openalex, "orcid": leer_orcid, "webs": leer_webs, "semantic": leer_semantic,
             "scite": leer_scite, "citas": leer_citas, "riual": leer_riual, "datacite": leer_datacite}
+if os.environ.get("WOS_API_KEY", "").strip():
+    LECTORES["wos"] = leer_wos
 
 
 # ---------- reglas ----------

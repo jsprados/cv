@@ -187,7 +187,7 @@ class Lectores(unittest.TestCase):
 
     def con(self, respuestas):
         """Cambia la red por un diccionario: principio de la dirección, respuesta."""
-        def pedir(url, cuerpo=None, json_=True):
+        def pedir(url, cuerpo=None, json_=True, mas=None):
             for principio, r in respuestas.items():
                 if url.startswith(principio):
                     if isinstance(r, Exception):
@@ -216,6 +216,25 @@ class Lectores(unittest.TestCase):
         with self.con({"https://pub.orcid.org": obras, "https://api.scite.ai": {"tallies": {
                 "10.1/abc": {"total": 4, "supporting": 1}, "10.1/uri": {"total": 0, "supporting": 0}}}}):
             self.assertEqual(a.leer_scite(), {"documentos": 1, "citas": 4, "otros": 1})
+
+    def test_wos(self):
+        """Suma las hojas, calcula el h, no toca el total de registros y no publica nada si el plan no da las citas."""
+        hit = lambda n, veces: {"uid": f"WOS:{n}", "citations": [{"db": "WOK", "count": 999}, {"db": "WOS", "count": veces}]}
+        base = "https://api.clarivate.com/apis/wos-starter/v1/documents?db=WOS&q=AI%3D%28C-4922-2011%29&limit=50&page="
+        hoja = lambda *hits: {"metadata": {"total": 3}, "hits": list(hits)}
+        with patch.dict(a.os.environ, {"WOS_API_KEY": "x"}), patch.object(a.time, "sleep"):
+            with self.con({base + "1": hoja(hit(1, 9), hit(2, 2)), base + "2": hoja(hit(3, 0))}):
+                leido = a.leer_wos()
+            self.assertEqual(leido, {"documentos": 3, "citas": 11, "h": 2, "via": "programa"})
+            with self.con({base: hoja(*({"uid": f"WOS:{n}"} for n in range(3)))}), self.assertRaisesRegex(ValueError, "Free Trial"):
+                a.leer_wos()
+            with self.con({base: hoja(hit(1, 9))}), self.assertRaisesRegex(ValueError, "entrega 1"):
+                a.leer_wos()
+        d = copy.deepcopy(DATOS)
+        d["indicadores"]["wos"] = {"documentos": 46, "citas": 777, "h": 13, "otros": 100, "fecha": "2026-12-25", "via": "a mano"}
+        _, avisos, _ = a.renovar(d, date(2027, 1, 1), {"wos": lambda: {"documentos": 47, "citas": 780, "h": 13, "via": "programa"}})
+        self.assertEqual((avisos, d["indicadores"]["wos"]), ([], {"documentos": 47, "citas": 780, "h": 13, "otros": 100, "fecha": "2027-01-01",
+                                                                  "via": "programa", "fechas": {"otros": "2026-12-25"}}))
 
     def ficha(self, propia=True, doi="10.1/x", autores=("Fernández-Prados, Juan Sebastián",)):
         ident = [{"external-id-type": "doi", "external-id-value": doi, "external-id-relationship": "self"}] if doi else []
