@@ -55,7 +55,7 @@
       "citas": 2283,
       "h": 21,
       "otros": 36,
-      "fecha": "2026-12-30",
+      "fecha": "2026-12-20",
       "via": "programa"
     },
     "researchgate": {
@@ -72,7 +72,7 @@
       "citas": 877,
       "h": 13,
       "otros": 59,
-      "fecha": "2026-12-30",
+      "fecha": "2026-12-20",
       "via": "programa"
     },
     "scite": {
@@ -80,13 +80,13 @@
       "citas": 849,
       "h": null,
       "otros": 29,
-      "fecha": "2026-12-30",
+      "fecha": "2026-12-20",
       "via": "programa"
     }
   },
   "registros": {
     "orcid": {
-      "fecha": "2026-12-30",
+      "fecha": "2026-12-20",
       "via": "programa",
       "obras": 207,
       "revisiones": 167,
@@ -472,7 +472,7 @@
       ]
     },
     "riual": {
-      "fecha": "2026-12-30",
+      "fecha": "2026-12-20",
       "via": "programa",
       "obras": 46,
       "descargas": 15129,
@@ -775,7 +775,7 @@
       ]
     },
     "datacite": {
-      "fecha": "2026-12-30",
+      "fecha": "2026-12-20",
       "via": "programa",
       "conjuntos": 11,
       "lista": [
@@ -1034,7 +1034,7 @@
       ]
     },
     "citas": {
-      "fecha": "2026-12-30",
+      "fecha": "2026-12-20",
       "via": "programa",
       "por_doi": {
         "10.1016/j.ijintrel.2005.04.001": 558,
@@ -1058,7 +1058,7 @@
       }
     },
     "webs": {
-      "fecha": "2026-12-30",
+      "fecha": "2026-12-20",
       "via": "programa",
       "ase": "2026-12-30",
       "ciberactivismo": "2026-12-30",
