@@ -1,8 +1,8 @@
-name: Renovar los datos
+name: Renovar la página
 
 on:
   schedule:
-    # Hora UTC. GitHub puede retrasarla; da igual, porque el programa solo lee lo que toca ese día.
+    # Hora UTC. GitHub puede retrasarla; da igual, porque cada programa solo hace lo que toca ese día.
     - cron: '37 3 * * *'
   push:
     branches: [main]
@@ -26,44 +26,51 @@ concurrency:
 jobs:
   renovar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0    # comparar.py mira las versiones anteriores de la página
-      - name: Comprobar los datos y el programa
+      - name: Comprobar los programas y los datos
         run: python3 pruebas.py
-      - name: Comprobar la página
-        continue-on-error: ${{ github.event_name != 'push' }}    # una página a medias no para las cifras
-        run: python3 pruebas_web.py
-      - name: Leer OpenAlex y scite
+      - name: Leer las fuentes
         if: github.event_name != 'push'
         run: python3 actualizar.py ${{ inputs.aceptar && '--aceptar' || '' }}
-      - name: Guardar las cifras nuevas
-        if: github.event_name != 'push'
+      # Lo que sale de aquí es lo que enseña la web de la UAL: si no pasa las pruebas, no se publica y sigue lo anterior.
+      - name: Montar la página con los datos y comprobarla
         run: |
           python3 pruebas.py
-          git config user.name "CV, renovación de datos"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add datos.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Cifras del $(TZ=Europe/Madrid date +%F)"
-            git push
-          fi
-      - name: Comparar lo publicado en la UAL con la carpeta web
-        continue-on-error: true
-        timeout-minutes: 4
-        run: python3 comparar.py
-      - name: Preparar lo que se publica
-        run: |
           mkdir -p _site/vista
           cp index.html datos.json _site/
           cp web/* _site/vista/
+          python3 montar.py _site/vista
+          CARPETA=_site/vista python3 pruebas_web.py
           # La vista previa no sale en los buscadores ni cuenta visitas.
           sed -i 's|<head>|<head>\n<meta name="robots" content="noindex">|; s|var GC = "jsprados"|var GC = ""|' _site/vista/index*.html
           test "$(grep -l 'content="noindex"' _site/vista/index*.html | wc -l)" = 2
           if grep -l 'var GC = "jsprados"' _site/vista/index*.html; then exit 1; fi
+      - name: Comparar lo publicado en la UAL con la carpeta web
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python3 comparar.py
+      - name: Revisión semanal
+        if: github.event_name != 'push'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python3 vigilar.py ${{ github.event_name == 'workflow_dispatch' && '--ya' || '' }}
+      - name: Guardar lo leído
+        if: github.event_name != 'push'
+        run: |
+          python3 -m json.tool estado.json > /dev/null
+          git config user.name "CV, renovación de datos"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos.json estado.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Cifras del $(TZ=Europe/Madrid date +%F)"
+            git pull --rebase    # por si alguien ha guardado un cambio mientras tanto
+            git push
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -72,18 +79,26 @@ jobs:
         if: always() && github.event_name != 'push'
         env:
           GH_TOKEN: ${{ github.token }}
-          TITULO: El CV necesita que lo mires
           ESTADO: ${{ job.status }}
           EJECUCION: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          touch avisos.md
+          incidencia() {    # título, fichero con lo que pasa, qué hacer
+            { cat "$2"; echo; echo "$3"; } > cuerpo.md
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$1" -F body=@cuerpo.md -f "assignees[]=$GITHUB_REPOSITORY_OWNER" --jq .html_url
+          }
+          touch avisos.md nuevas.md revision.md
+          if [ -s nuevas.md ]; then
+            incidencia "Obra nueva en la web" nuevas.md "Ha salido sola en «Otros trabajos recientes» o en «Datos abiertos», según ORCID y DataCite. Para quitarla, añade su DOI o el principio de su título a «no_mostrar», en datos.json. Si cuenta en tu historial, sube también el total que corresponda en «produccion». Si está bien, cierra esta incidencia."
+          fi
+          if [ -s revision.md ]; then
+            incidencia "Revisión semanal de la web" revision.md "Es lo que no estaba en la revisión anterior. Cuando lo hayas visto, cierra esta incidencia."
+          fi
           if [ "$ESTADO" != success ]; then echo "- La renovación ha fallado: $EJECUCION" >> avisos.md; fi
           if [ ! -s avisos.md ]; then exit 0; fi
+          export TITULO="El CV necesita que lo mires"
           abiertas=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open" --jq 'map(select(.title == env.TITULO)) | length')
           if [ "$abiertas" != 0 ]; then echo "Ya hay una incidencia abierta."; exit 0; fi
-          { cat avisos.md; echo
-            echo "Mientras tanto, la página sigue enseñando las cifras anteriores. Cuando esté resuelto, cierra esta incidencia."; } > cuerpo.md
-          gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$TITULO" -F body=@cuerpo.md -f "assignees[]=$GITHUB_REPOSITORY_OWNER" --jq .html_url
+          incidencia "$TITULO" avisos.md "Mientras tanto, la página sigue enseñando lo anterior. Cuando esté resuelto, cierra esta incidencia."
 
   publicar:
     needs: renovar

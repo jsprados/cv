@@ -1,5 +1,5 @@
 {
-  "nota": "Cifras de https://w3.ual.es/~jsprados/. «fecha» es el día de la lectura; «fechas», el de las cifras más antiguas que esa lectura. «produccion» son los totales del historial académico, y su «fecha», el día en que se contaron.",
+  "nota": "Datos de https://w3.ual.es/~jsprados/. «fecha» es el día de la lectura; «fechas», el de las cifras más antiguas que esa lectura. «produccion» son los totales del historial académico, y su «fecha», el día en que se contaron. «no_mostrar» lleva el DOI o el principio del título de los trabajos que no deben salir en «Otros trabajos recientes».",
   "produccion": {
     "fecha": "2026-12-26",
     "articulos": 52,
@@ -67,17 +67,1008 @@
       "fecha": "2026-12-24",
       "via": "a mano"
     },
+    "semantic": {
+      "documentos": 62,
+      "citas": 877,
+      "h": 13,
+      "otros": 59,
+      "fecha": "2026-12-30",
+      "via": "programa"
+    },
     "scite": {
-      "documentos": 55,
+      "documentos": 35,
       "citas": 849,
       "h": null,
-      "otros": 890,
-      "fecha": "2026-12-25",
-      "via": "programa",
-      "fechas": {
-        "documentos": "2026-12-12",
-        "otros": "2026-12-12"
-      }
+      "otros": 29,
+      "fecha": "2026-12-30",
+      "via": "programa"
     }
-  }
+  },
+  "registros": {
+    "orcid": {
+      "fecha": "2026-12-30",
+      "via": "programa",
+      "obras": 207,
+      "revisiones": 167,
+      "revistas": 54,
+      "recientes": [
+        {
+          "id": "192749161",
+          "anio": 2025,
+          "tipo": "journal-article",
+          "titulo": "Generational Climate Engagement in Liquid Modernity: Eco-Anxiety, Environmental Activism and Pro-Environmental Behavior Among Older Adults in Spain",
+          "en": "Societies",
+          "autores": [
+            "López-Rodríguez, M. D.",
+            "Lozano-Díaz, A.",
+            "Rodríguez-Puertas, R.",
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "",
+          "doi": "10.3390/soc15100266",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "209545145",
+          "anio": 2025,
+          "tipo": "journal-article",
+          "titulo": "Tecnofeudalismo: El sigiloso sucesor del capitalismo",
+          "en": "Revista Iberoamericana De Ciencia, Tecnología Y Sociedad - CTS",
+          "autores": [
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "",
+          "doi": "",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "197373266",
+          "anio": 2025,
+          "tipo": "journal-article",
+          "titulo": "Sesgo racial/étnico en sistemas de IA: revisión sistemática PRISMA de magnitud, dominios y estrategias de mitigación (2014–2025)",
+          "en": "RIEM - Revista Internacional de Estudios Migratorios",
+          "autores": [
+            "Fernández-Prados, J. S.",
+            "Cara-Fernández, Y.",
+            "Torres Haro, M. J."
+          ],
+          "editorial": "",
+          "doi": "10.25115/riem.v15i1.10970",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "207027809",
+          "anio": 2026,
+          "tipo": "journal-article",
+          "titulo": "‘Doing something that matters’: perceptions of social education students on the ‘Express PAR’ experience",
+          "en": "Educational Action Research",
+          "autores": [
+            "Cuenca-Piqueras, C.",
+            "González-Moreno, M. J.",
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "",
+          "doi": "10.1080/09650792.2026.2639015",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "209545153",
+          "anio": 2025,
+          "tipo": "book-chapter",
+          "titulo": "Prólogo",
+          "en": "Historia y devenir de la sociología andaluza",
+          "autores": [
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "Editorial Comares",
+          "doi": "",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "209545146",
+          "anio": 2025,
+          "tipo": "book-chapter",
+          "titulo": "Análisis de los retos éticos y sesgos de género en la inteligencia artificial generativa",
+          "en": "Medios y sociedad en transformación: Desafíos y narrativas de poder",
+          "autores": [
+            "Fernández-Prados, J. S.",
+            "Lozano-Díaz, A."
+          ],
+          "editorial": "ESIC Editorial",
+          "doi": "",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "209545150",
+          "anio": 2025,
+          "tipo": "book-chapter",
+          "titulo": "Los retos sociológicos de la inteligencia artificial: De la sociedad digital a la sociedad de la IA",
+          "en": "Sociedades en cambio: Treinta años navegando desde la globalización hasta la era de la inteligencia artificial",
+          "autores": [
+            "Fernández-Prados, J. S.",
+            "López Rodríguez, M. D.",
+            "Torres Haro, M. J."
+          ],
+          "editorial": "Editorial Universidad de Huelva",
+          "doi": "",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "209545151",
+          "anio": 2025,
+          "tipo": "book-chapter",
+          "titulo": "Participación cívica digital en la era de la inteligencia artificial: Dilemas, transformaciones y horizontes",
+          "en": "Inclusión digital: Investigación, estrategias y respuestas desde la acción, la educación y las políticas públicas",
+          "autores": [
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "Dykinson",
+          "doi": "",
+          "doi_libro": "10.14679/4509",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "209545156",
+          "anio": 2025,
+          "tipo": "book-chapter",
+          "titulo": "La sociología en la provincia de Almería: inicios, institucionalización académica e investigadora, y profesionalización",
+          "en": "Historia y devenir de la sociología andaluza",
+          "autores": [
+            "Fernández-Prados, J. S.",
+            "González Moreno, M. J."
+          ],
+          "editorial": "Editorial Comares",
+          "doi": "",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "222550073",
+          "anio": 2026,
+          "tipo": "journal-article",
+          "titulo": "In-Person and Online Sexual Harassment in the Workplace Against Women in Europe: A Structural Multilevel Analysis and the Aggravated Risk of the Young Cohort",
+          "en": "Behavioral Sciences",
+          "autores": [
+            "Cuenca-Piqueras, C.",
+            "González-Moreno, M. J.",
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "",
+          "doi": "10.3390/bs16081309",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "227740645",
+          "anio": 2026,
+          "tipo": "preprint",
+          "titulo": "Profiles of Political Cyberactivism among University Students in Chile: Repertoires and Patterns of Digital Participation",
+          "en": "Research Square",
+          "autores": [
+            "Galvan-Cabello, M.",
+            "Tereucan-Angulo, J.",
+            "Fernández-Prados, J. S.",
+            "Troncoso-Tejada, G.",
+            "Castañeda-Meneses, P.",
+            "Hauri-Opazo, S.",
+            "Briceño-Olivera, C."
+          ],
+          "editorial": "",
+          "doi": "10.21203/rs.3.rs-8207196/v1",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "227740647",
+          "anio": 2025,
+          "tipo": "journal-article",
+          "titulo": "Percepciones de la inteligencia artificial en estudiantes universitarios. El rol de la ansiedad tecnológica y las competencias digitales",
+          "en": "Formación universitaria",
+          "autores": [
+            "Fernández-Prados, J. S.",
+            "Lozano-Díaz, A.",
+            "Bellido-Cáceres, J. M.",
+            "Martínez-Salvador, I."
+          ],
+          "editorial": "",
+          "doi": "10.4067/S0718-50062025000500115",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "209545152",
+          "anio": 2025,
+          "tipo": "book-chapter",
+          "titulo": "Desigualdades sociales urbanas en Almería",
+          "en": "V Informe del Observatorio de la Desigualdad de Andalucía",
+          "autores": [
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "Observatorio de la Desigualdad de Andalucía / Editorial Universidad de Sevilla",
+          "doi": "",
+          "doi_libro": "10.12795/informes_4",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "209545148",
+          "anio": 2025,
+          "tipo": "book-chapter",
+          "titulo": "La defensa de los derechos de la infancia en conflicto: El caso de la infancia y la educación en Palestina",
+          "en": "Creciendo con sostenibilidad: Infancia, adolescencia y desarrollo integral",
+          "autores": [
+            "Fernández-Prados, J. S.",
+            "Asensio Pastor, M. I."
+          ],
+          "editorial": "Editorial Universitat Politècnica de València (edUPV)",
+          "doi": "",
+          "doi_libro": "10.4995/IA.2025.623001",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "209545154",
+          "anio": 2025,
+          "tipo": "book-chapter",
+          "titulo": "Tecnocuidados en el entorno del smarthome con personas con daño cerebral sobrevenido",
+          "en": "Inclusión digital: Investigación, estrategias y respuestas desde la acción, la educación y las políticas públicas",
+          "autores": [
+            "Correa Blázquez, M.",
+            "Latorre Martínez, R.",
+            "Martín Palomo, M. T.",
+            "Lupión Lorente, M.",
+            "Martínez Cortés, M. C.",
+            "del Águila Martín, E.",
+            "Fernández-Prados, J. S.",
+            "Muñoz Terrón, J. M."
+          ],
+          "editorial": "Dykinson",
+          "doi": "",
+          "doi_libro": "10.14679/4509",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "209545155",
+          "anio": 2025,
+          "tipo": "book-chapter",
+          "titulo": "Inteligencia artificial en la sanidad europea: Percepciones de riesgo y desafíos regulatorios",
+          "en": "Inclusión digital: Investigación, estrategias y respuestas desde la acción, la educación y las políticas públicas",
+          "autores": [
+            "Fernández-Prados, J. S.",
+            "Latorre Martínez, R.",
+            "Correa Blázquez, M.",
+            "Martín Palomo, M. T.",
+            "Muñoz Terrón, J. M."
+          ],
+          "editorial": "Dykinson",
+          "doi": "",
+          "doi_libro": "10.14679/4509",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "207558747",
+          "anio": 2026,
+          "tipo": "journal-article",
+          "titulo": "Artificial intelligence in European healthcare: risk perceptions and regulatory challenges",
+          "en": "Health, Risk & Society",
+          "autores": [
+            "Fernández-Prados, J. S.",
+            "Lozano-Díaz, A.",
+            "Latorre-Martínez, R.",
+            "Torres-Haro, M. J."
+          ],
+          "editorial": "",
+          "doi": "10.1080/13698575.2026.2638173",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "237559934",
+          "anio": 2026,
+          "tipo": "book-chapter",
+          "titulo": "Decrecimiento en España: conocimiento, familiaridad y valoración",
+          "en": "Cambio tecnológico: realidades y espejismos en la adaptación de las organizaciones a la sociedad digital",
+          "autores": [
+            "López-Rodríguez, M. D.",
+            "Lozano-Díaz, A.",
+            "Rodríguez-Puertas, R.",
+            "Bellido Cáceres, J. M.",
+            "Franco, R.",
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "Dykinson",
+          "doi": "",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "237559945",
+          "anio": 2026,
+          "tipo": "book-chapter",
+          "titulo": "Almería",
+          "en": "VI Informe. Observatorio de Desigualdad de Andalucía",
+          "autores": [
+            "Fernández-Prados, J. S.",
+            "González Martín, B."
+          ],
+          "editorial": "Editorial Universidad de Sevilla",
+          "doi": "",
+          "doi_libro": "10.12795/informes_11",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "237559929",
+          "anio": 2026,
+          "tipo": "book-chapter",
+          "titulo": "Roquetas de Mar",
+          "en": "VI Informe. Observatorio de Desigualdad de Andalucía",
+          "autores": [
+            "Fernández-Prados, J. S.",
+            "González Martín, B."
+          ],
+          "editorial": "Editorial Universidad de Sevilla",
+          "doi": "",
+          "doi_libro": "10.12795/informes_11",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "237559933",
+          "anio": 2026,
+          "tipo": "journal-article",
+          "titulo": "Significados de ciudadanía digital en estudiantes de universidades estatales de Chile: un estudio desde las redes semánticas naturales",
+          "en": "Desde el Sur",
+          "autores": [
+            "Galván-Cabello, M. F.",
+            "Tereucan-Angulo, J.",
+            "Riquelme-Segura, L.",
+            "Fernández-Prados, J. S.",
+            "Hauri-Opazo, S.",
+            "Nogues-Solano, I."
+          ],
+          "editorial": "",
+          "doi": "10.21142/DES-1804-2026-0079",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "237559949",
+          "anio": 2026,
+          "tipo": "book-chapter",
+          "titulo": "Ciberactivismo y cibermovimientos sociales",
+          "en": "Diez años de CIENCIAjazz",
+          "autores": [
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "Editorial Universidad de Almería",
+          "doi": "10.5281/zenodo.25405570",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "237559947",
+          "anio": 2026,
+          "tipo": "conference-paper",
+          "titulo": "Digital Transformation and Systemic Architecture of Chinese Education: Trajectory and the AI + Education Plan Toward 2030",
+          "en": "2026 Smart Algorithms and Models: Your Reach to Advanced Dialogues (SAMYRAD)",
+          "autores": [
+            "Fernández-Prados, J. S.",
+            "Lozano-Díaz, A.",
+            "Amate-Núñez, P.",
+            "Giani, C."
+          ],
+          "editorial": "IEEE",
+          "doi": "10.1109/samyrad69721.2026.11802031",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        }
+      ],
+      "pendientes": [
+        "Spain 2025: Social Structure and Change (five volumes)"
+      ]
+    },
+    "riual": {
+      "fecha": "2026-12-30",
+      "via": "programa",
+      "obras": 46,
+      "descargas": 15129,
+      "copias": [
+        {
+          "handle": "10835/10243",
+          "titulo": "Measuring Digital Citizenship: A Comparative Analysis",
+          "dois": [
+            "10.3390/informatics8010018"
+          ]
+        },
+        {
+          "handle": "10835/10617",
+          "titulo": "I Am Niqabi: From Existential Unease to Cyber-Fundamentalism",
+          "dois": [
+            "10.3390/soc11020040"
+          ]
+        },
+        {
+          "handle": "10835/12091",
+          "titulo": "COVID-19 Fear, Resilience, Social Support, Anxiety, and Suicide among College Students in Spain",
+          "dois": []
+        },
+        {
+          "handle": "10835/14089",
+          "titulo": "Explanation of the Trends and Recent Changes in Spanish Society Regarding Belief in God: Atheism, Agnosticism, Deism, Skepticism, and Belief",
+          "dois": [
+            "10.3390/rel13111086"
+          ]
+        },
+        {
+          "handle": "10835/15081",
+          "titulo": "Approach to theoretical perspectives of “sexual harassment”: review and bibliometric analysis from social sciences",
+          "dois": [
+            "10.3389/fpsyg.2023.1088469"
+          ]
+        },
+        {
+          "handle": "10835/15145",
+          "titulo": "Face-to-Face Versus Online Harassment of European Women: Importance of Date and Place of Birth",
+          "dois": [
+            "10.1007/s12119-019-09632-4"
+          ]
+        },
+        {
+          "handle": "10835/15148",
+          "titulo": "Fear for All Women: European women's fear of harassment and aggression in public spaces.",
+          "dois": [
+            "10.1177/0886260520958390"
+          ]
+        },
+        {
+          "handle": "10835/15182",
+          "titulo": "International public opinion surveys and public policy in Southern European democracies",
+          "dois": [
+            "10.1080/21699763.2018.1535997"
+          ]
+        },
+        {
+          "handle": "10835/15914",
+          "titulo": "Ciudadanía digital y su medida: propiedades psicométricas de una escala y retos para la educación superior",
+          "dois": [
+            "10.14201/eks201819383101"
+          ]
+        },
+        {
+          "handle": "10835/15999",
+          "titulo": "Definición de un continuo de valoración hacia los inmigrantes. Aplicación del método de pares comparados.",
+          "dois": []
+        },
+        {
+          "handle": "10835/16079",
+          "titulo": "Hacia una educación para la ciudadanía digital crítica y activa en la universidad",
+          "dois": [
+            "10.17398/1695-288x.18.1.185"
+          ]
+        },
+        {
+          "handle": "10835/16084",
+          "titulo": "Impactos del confinamiento por el COVID-19 entre universitarios: Satisfacción Vital, Resiliencia y Capital Social Online",
+          "dois": [
+            "10.17583/rise.2020.5925"
+          ]
+        },
+        {
+          "handle": "10835/16089",
+          "titulo": "El reto de la ciudadanía digital activa en la educación superior europea: análisis del ciberactivismo entre los estudiantes universitarios",
+          "dois": [
+            "10.21071/edmetic.v10i1.12799"
+          ]
+        },
+        {
+          "handle": "10835/16091",
+          "titulo": "Factors explaining social resilience against COVID-19: the case of Spain",
+          "dois": [
+            "10.1080/14616696.2020.1818113"
+          ]
+        },
+        {
+          "handle": "10835/16093",
+          "titulo": "El activismo digital desde la mirada de las ONG y las personas jóvenes",
+          "dois": [
+            "10.36367/ntqr.9.2021.96-101"
+          ]
+        },
+        {
+          "handle": "10835/16094",
+          "titulo": "Análisis bibliométrico de La producción científica en Scopus sobre políticas De cuidados en Europa y América Latina",
+          "dois": []
+        },
+        {
+          "handle": "10835/17112",
+          "titulo": "From crisis leadership to digital and inclusive leadership in the aftermath of the pandemic",
+          "dois": [
+            "10.1080/13632434.2024.236798",
+            "10.1080/13632434.2024.2367985"
+          ]
+        },
+        {
+          "handle": "10835/17113",
+          "titulo": "Educating preservice teachers in sustainability: Conceptions, values and attitudes of students and lecturers at the university",
+          "dois": [
+            "10.17583/rimcis.11478"
+          ]
+        },
+        {
+          "handle": "10835/17114",
+          "titulo": "Risk and Protective Factors Associated with Suicidal Behaviour During the COVID-19 Pandemic Crisis Amongst College Students in Spain",
+          "dois": [
+            "10.1080/15332985.2022.2048336"
+          ]
+        },
+        {
+          "handle": "10835/17115",
+          "titulo": "Religious Beliefs and Socialization: An Empirical Study on the Transformation of Religiosity in Spain from 1998 to 2018",
+          "dois": [
+            "10.3390/rel15070848"
+          ]
+        },
+        {
+          "handle": "10835/17116",
+          "titulo": "The Security versus Freedom Dilemma. An empirical study of the Spanish case",
+          "dois": [
+            "10.3389/fsoc.2022.774485",
+            "10.3389/fsoc.2022.774485/full",
+            "10.3389/fsoc.2022.774485_fernández-prados"
+          ]
+        },
+        {
+          "handle": "10835/17125",
+          "titulo": "Origen, historia e institucionalización del Aprendizaje-Servicio",
+          "dois": []
+        },
+        {
+          "handle": "10835/17127",
+          "titulo": "Young digital citizenship in #FridaysForFuture",
+          "dois": [
+            "10.1080/10714413.2021.1929012"
+          ]
+        },
+        {
+          "handle": "10835/17612",
+          "titulo": "La participación de los distintos agentes en el ApS: establecimiento de relaciones colaborativas y alianzas",
+          "dois": []
+        },
+        {
+          "handle": "10835/17614",
+          "titulo": "Violencia Política y Religión en Europa",
+          "dois": []
+        },
+        {
+          "handle": "10835/17615",
+          "titulo": "La participación digital: teorías, evolución, funciones y prácticas",
+          "dois": []
+        },
+        {
+          "handle": "10835/18189",
+          "titulo": "Decrecimiento y decrecentistas: De teoría socio-económica a posición socio-ideológica estadísticamente medible",
+          "dois": [
+            "10.12795/anduli.2015.i14.03"
+          ]
+        },
+        {
+          "handle": "10835/18702",
+          "titulo": "Equidad estructural en los sistemas educativos europeos",
+          "dois": [
+            "10.5944/reec.32.2018.22857"
+          ]
+        },
+        {
+          "handle": "10835/19976",
+          "titulo": "Generational Climate Engagement in Liquid Modernity: Eco-Anxiety, Environmental Activism and Pro-Environmental Behavior Among Older Adults in Spain",
+          "dois": [
+            "10.3390/soc15100266"
+          ]
+        },
+        {
+          "handle": "10835/20002",
+          "titulo": "Percepciones de la inteligencia artificial en estudiantes universitarios. El rol de la ansiedad tecnológica y las competencias digitales",
+          "dois": [
+            "10.4067/s0718-50062025000500115"
+          ]
+        },
+        {
+          "handle": "10835/20088",
+          "titulo": "Participación cívica digital en la era de la inteligencia artificial: Dilemas, transformaciones y horizontes",
+          "dois": [
+            "10.14679/4509"
+          ]
+        },
+        {
+          "handle": "10835/20176",
+          "titulo": "Sesgo racial/étnico en sistemas de IA: revisión sistemática PRISMA de magnitud, dominios y estrategias de mitigación (2014–2025)",
+          "dois": [
+            "10.25115/riem.v15i1.10970"
+          ]
+        },
+        {
+          "handle": "10835/20183",
+          "titulo": "La sociología en la provincia de Almería: Inicios, institucionalización académica e investigadora, y profesionalización",
+          "dois": []
+        },
+        {
+          "handle": "10835/20272",
+          "titulo": "Los retos sociológicos de la inteligencia artificial: de la sociedad digital a la sociedad de la IA",
+          "dois": []
+        },
+        {
+          "handle": "10835/20999",
+          "titulo": "Los medios de comunicación alternativos análisis comparativo entre Portugal y España",
+          "dois": []
+        },
+        {
+          "handle": "10835/21021",
+          "titulo": "‘Doing something that matters’: perceptions of social education students on the ‘Express PAR’ experience",
+          "dois": [
+            "10.1080/09650792.2026.2639015"
+          ]
+        },
+        {
+          "handle": "10835/21042",
+          "titulo": "Artificial intelligence in European healthcare: risk perceptions andregulatory challenges",
+          "dois": [
+            "10.1080/13698575.2026.2638173"
+          ]
+        },
+        {
+          "handle": "10835/22307",
+          "titulo": "España 2025: estructura y cambio social (cinco volúmenes)",
+          "dois": [
+            "10.5477/cis/reis.195.155"
+          ]
+        },
+        {
+          "handle": "10835/22308",
+          "titulo": "Decrecimiento en España: conocimiento, familiaridad y valoración",
+          "dois": [
+            "10.14679/5010"
+          ]
+        },
+        {
+          "handle": "10835/22484",
+          "titulo": "In-Person and Online Sexual Harassment in the Workplace Against Women in Europe: A Structural Multilevel Analysis and the Aggravated Risk of the Young Cohort",
+          "dois": [
+            "10.3390/bs16081309"
+          ]
+        },
+        {
+          "handle": "10835/22666",
+          "titulo": "Significados de ciudadanía digital en estudiantes de universidades estatales de Chile: un estudio desde las redes semánticas naturales",
+          "dois": [
+            "10.21142/des-1804-2026-0079"
+          ]
+        },
+        {
+          "handle": "10835/27164",
+          "titulo": "Ciberactivismo y cibermovimientos sociales",
+          "dois": []
+        },
+        {
+          "handle": "10835/7411",
+          "titulo": "Six Collective Challenges for Sustainability of Almería Greenhouse Horticulture",
+          "dois": []
+        },
+        {
+          "handle": "10835/7469",
+          "titulo": "Subterranean Values and Deviance: An Empirical Investigation of the Case of Spain",
+          "dois": []
+        },
+        {
+          "handle": "10835/7580",
+          "titulo": "Victimization, Social Structure and Psychosocial Variables: The Case of Spain in 1999 and 2016",
+          "dois": []
+        },
+        {
+          "handle": "10835/8445",
+          "titulo": "Educating Digital Citizens: An Opportunity to Critical and Activist Perspective of Sustainable Development Goals",
+          "dois": []
+        }
+      ]
+    },
+    "datacite": {
+      "fecha": "2026-12-30",
+      "via": "programa",
+      "conjuntos": 11,
+      "lista": [
+        {
+          "id": "10.5281/zenodo.25206360",
+          "doi": "10.5281/zenodo.25206360",
+          "titulo": "ATLAS ALMERÍA: Estadísticas interactivas por sección censal",
+          "anio": 2026,
+          "autores": [
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "Zenodo",
+          "version": "1.6.0",
+          "fecha": "2026-12-27",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "10.17632/3nx7ysk4my",
+          "doi": "10.17632/3nx7ysk4my",
+          "titulo": "Screening data for a systematic mapping of Scopus-indexed 2026 literature on artificial intelligence in Chinese education (SAMYRAD 2026, contribution 302)",
+          "anio": 2026,
+          "autores": [
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "Mendeley Data",
+          "version": "2",
+          "fecha": "2026-09-09",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "10.17632/fb9brbzcsv",
+          "doi": "10.17632/fb9brbzcsv",
+          "titulo": "Meta-analysis of the Hogg Eco-Anxiety Scale (HEAS)",
+          "anio": 2026,
+          "autores": [
+            "Lozano Díaz, A.",
+            "López-Rodríguez, M. D.",
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "Mendeley Data",
+          "version": "1",
+          "fecha": "2026-04-28",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "10.17632/pjfmsy3d9s",
+          "doi": "10.17632/pjfmsy3d9s",
+          "titulo": "Racial/Ethnic Bias in AI Systems: PRISMA Systematic Review of Magnitude, Domains, and Mitigation Strategies (2014–2025)",
+          "anio": 2025,
+          "autores": [
+            "Fernández-Prados, J. S.",
+            "Cara-Fernández, Y.",
+            "Torres-Haro, M. J."
+          ],
+          "editorial": "Mendeley Data",
+          "version": "1",
+          "fecha": "2025-11-11",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "10.17632/ssc47ksxf4",
+          "doi": "10.17632/ssc47ksxf4",
+          "titulo": "Attitudes towards to Degrowth and Climate Change",
+          "anio": 2025,
+          "autores": [
+            "López-Rodríguez, M. D.",
+            "Lozano Díaz, A.",
+            "Rodríguez-Puertas, R.",
+            "Bellido Cáceres, J. M.",
+            "Franco, R.",
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "Mendeley Data",
+          "version": "1",
+          "fecha": "2025-06-26",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "10.17632/zb62c5snkm",
+          "doi": "10.17632/zb62c5snkm",
+          "titulo": "Estudio del impacto del confinamiento en estudiantes universitarios y su satisfacción vital, resiliencia y capital social online",
+          "anio": 2025,
+          "autores": [
+            "Fernández-Prados, J. S.",
+            "Lozano-Díaz, A."
+          ],
+          "editorial": "Mendeley Data",
+          "version": "2",
+          "fecha": "2025-05-22",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "10.17632/2gwnjx729x",
+          "doi": "10.17632/2gwnjx729x",
+          "titulo": "Actitudes hacia la Inteligencia Artificial, Ansiedad Digital y Competencias Digitales entre estudiantes universitarios",
+          "anio": 2025,
+          "autores": [
+            "Fernández-Prados, J. S.",
+            "Lozano Díaz, A."
+          ],
+          "editorial": "Mendeley Data",
+          "version": "3",
+          "fecha": "2025-02-26",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "10.17632/jdywv83dw4",
+          "doi": "10.17632/jdywv83dw4",
+          "titulo": "Comparative Study of Digital Citizenship Scales",
+          "anio": 2021,
+          "autores": [
+            "Fernández-Prados, J. S.",
+            "Lozano-Díaz, A."
+          ],
+          "editorial": "Mendeley Data",
+          "version": "2",
+          "fecha": "2021-01-25",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "10.17632/7dgcd8krhr",
+          "doi": "10.17632/7dgcd8krhr",
+          "titulo": "Base de datos bibliográfica de documentos en Scopus \"social sciences\" con el término \"care poli*\" en países europeos y latinoamericanos.",
+          "anio": 2020,
+          "autores": [
+            "Muyor-Rodríguez, J.",
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "Mendeley Data",
+          "version": "1",
+          "fecha": "2020-10-28",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "10.17632/3ytmd9jjyh",
+          "doi": "10.17632/3ytmd9jjyh",
+          "titulo": "Estudio de la Educación para los ODS y Ciudadanía Digital",
+          "anio": 2020,
+          "autores": [
+            "Fernández-Prados, J. S.",
+            "Lozano-Díaz, A."
+          ],
+          "editorial": "Mendeley Data",
+          "version": "1",
+          "fecha": "2020-08-06",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "10.17632/rjpwj7rx9y",
+          "doi": "10.17632/rjpwj7rx9y",
+          "titulo": "Escala de ciberactivismo entre estudiantes universitarios",
+          "anio": 2020,
+          "autores": [
+            "Fernández-Prados, J. S.",
+            "Lozano-Díaz, A."
+          ],
+          "editorial": "Mendeley Data",
+          "version": "2",
+          "fecha": "2020-05-30",
+          "alta": "2026-12-30"
+        }
+      ],
+      "textos": [
+        {
+          "id": "10.13140/rg.2.2.12789.33760",
+          "doi": "10.13140/rg.2.2.12789.33760",
+          "titulo": "La IA como herramienta de transformación de las ONG. Aplicaciones en la mejora de la intervención y la gestión en CONVIVE Fundación Cepaim",
+          "anio": 2026,
+          "autores": [
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "ResearchGate",
+          "tipo": "documento",
+          "en": "",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "10.13140/rg.2.2.19502.06724",
+          "doi": "10.13140/rg.2.2.19502.06724",
+          "titulo": "INVESTIGACIÓN E IA: Problemas derivados del uso de la IA en la Docencia, Evaluación e Investigación.",
+          "anio": 2026,
+          "autores": [
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "ResearchGate",
+          "tipo": "documento",
+          "en": "",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "10.13140/rg.2.2.25080.61446",
+          "doi": "10.13140/rg.2.2.25080.61446",
+          "titulo": "Jóvenes y consumo: Educación financiera, créditos universitarios, derechos en eventos, emancipación y alquiler, fintech (Bizum) y prevención ante microcréditos y tarjetas revolving.",
+          "anio": 2026,
+          "autores": [
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "ResearchGate",
+          "tipo": "documento",
+          "en": "",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "10.13140/rg.2.2.29018.30409",
+          "doi": "10.13140/rg.2.2.29018.30409",
+          "titulo": "Negacionismo climático en España: tipología y determinantes de la negación del hecho, la causalidad y la responsabilidad ética",
+          "anio": 2026,
+          "autores": [
+            "López-Rodríguez, M. D.",
+            "Fernández-Prados, J. S.",
+            "Rodríguez-Puertas, R.",
+            "María Torres Haro"
+          ],
+          "editorial": "ResearchGate",
+          "tipo": "documento",
+          "en": "",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "10.13140/rg.2.2.31217.24169",
+          "doi": "10.13140/rg.2.2.31217.24169",
+          "titulo": "De adversaria a aliada: auditar la IA generativa en Ciencias Sociales",
+          "anio": 2026,
+          "autores": [
+            "Bellido Cáceres, J. M.",
+            "Ricardo Mateos-Santos",
+            "González-Moreno, M. J.",
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "ResearchGate",
+          "tipo": "documento",
+          "en": "",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        },
+        {
+          "id": "10.13140/rg.2.2.32373.74728",
+          "doi": "10.13140/rg.2.2.32373.74728",
+          "titulo": "Religiosidad cotidiana y vínculos comunitarios para combatir la soledad en las personas mayores",
+          "anio": 2026,
+          "autores": [
+            "Magdalena Cantero Sosa",
+            "María Torres Haro",
+            "Fernández-Prados, J. S."
+          ],
+          "editorial": "ResearchGate",
+          "tipo": "documento",
+          "en": "",
+          "doi_libro": "",
+          "alta": "2026-12-30"
+        }
+      ]
+    },
+    "citas": {
+      "fecha": "2026-12-30",
+      "via": "programa",
+      "por_doi": {
+        "10.1016/j.ijintrel.2005.04.001": 558,
+        "10.1080/09650792.2026.2639015": 0,
+        "10.1080/10714413.2021.1929012": 22,
+        "10.1080/13632434.2024.2367985": 13,
+        "10.1080/13698575.2026.2638173": 2,
+        "10.1080/14616696.2020.1818113": 62,
+        "10.17583/rise.2020.5925": 286,
+        "10.21142/des-1804-2026-0079": 0,
+        "10.25115/riem.v15i1.10970": 2,
+        "10.3389/fpsyg.2023.1088469": 20,
+        "10.3390/bs16081309": 0,
+        "10.3390/ijerph16214097": 137,
+        "10.3390/ijerph18158156": 97,
+        "10.3390/informatics8010018": 173,
+        "10.3390/rel15070848": 12,
+        "10.3390/soc15100266": 8,
+        "10.3989/arbor.2012.756n4001": 94,
+        "10.4067/s0718-50062025000500115": 23
+      }
+    },
+    "webs": {
+      "fecha": "2026-12-30",
+      "via": "programa",
+      "ase": "2026-12-30",
+      "ciberactivismo": "2026-12-30",
+      "ciudadania": "2026-12-22",
+      "atlas": "2026-12-27"
+    }
+  },
+  "no_mostrar": [
+    "Tecnofeudalismo: El sigiloso sucesor del capitalismo",
+    "Spain 2025: Social Structure and Change",
+    "10.21203/rs.3.rs-8207196/v1"
+  ]
 }

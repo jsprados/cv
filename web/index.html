@@ -10,6 +10,7 @@
 <link rel="alternate" hreflang="es" href="https://w3.ual.es/~jsprados/">
 <link rel="alternate" hreflang="en" href="https://w3.ual.es/~jsprados/index-en.html">
 <link rel="alternate" hreflang="x-default" href="https://w3.ual.es/~jsprados/">
+<link rel="alternate" type="application/rss+xml" title="Fernández-Prados: trabajos recientes, recent work" href="https://jsprados.github.io/cv/novedades.xml">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Juan Sebastián Fernández-Prados · Sociología, Universidad de Almería" data-en="Juan Sebastián Fernández-Prados · Sociology, University of Almería">
 <meta property="og:description" content="Sociología digital, IA y sociedad, ciudadanía digital, metodología de encuestas y migraciones." data-en="Digital sociology, AI and society, digital citizenship, survey methodology and migration.">
@@ -28,7 +29,7 @@
   "@type": "ProfilePage",
   "url": "https://w3.ual.es/~jsprados/",
   "inLanguage": "es",
-  "dateModified": "2026-12-26",
+  "dateModified": "2026-12-30",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://w3.ual.es/~jsprados/#persona",
@@ -84,6 +85,8 @@
       "https://repositorio.ual.es/entities/person/546239f6-e0d1-47f2-9c0b-173edd56bef4",
       "https://ual-es.academia.edu/jsprados",
       "https://sciprofiles.com/profile/jsprados",
+      "https://osf.io/v3rhn/",
+      "https://scholarlyindex.com/scholar/SI-8b6b501c6109a0b6",
       "https://www.growkudos.com/profile/Juan_Sebasti%C3%A1n_Fern%C3%A1ndez_Prados",
       "https://www.wikidata.org/wiki/Q58002997",
       "https://isni.org/isni/0000000116823448",
@@ -103,6 +106,8 @@
 @font-face{font-family:"Bricolage Grotesque"; src:url("titulos.woff2") format("woff2"); font-weight:400 800; font-style:normal; font-display:swap}
 @font-face{font-family:"Serif JSFP"; src:url("texto.woff2") format("woff2"); font-weight:400 600; font-style:normal; font-display:swap}
 @font-face{font-family:"Serif JSFP"; src:url("texto-cursiva.woff2") format("woff2"); font-weight:400; font-style:italic; font-display:swap}
+</style>
+<style>
 :root{
   --bg:#EEF1EC; --surface:#F8FAF7; --ink:#16252C; --ink-2:#4A5A60;
   --sea:#0E4D64; --sea-2:#1C6E8A; --agave:#5E836C; --sun:#E0A42B; --rule:#C9D2CB; --control:#748680;
@@ -124,6 +129,7 @@ a:hover{color:var(--sea-2)}
 :focus-visible{outline:3px solid var(--sun); outline-offset:3px; border-radius:3px}
 html[data-lang="es"] [lang="en"], html[data-lang="en"] [lang="es"]{display:none !important}
 .wrap{max-width:var(--wrap); margin:0 auto; padding:0 clamp(1.1rem,4vw,2.5rem)}
+.junto{white-space:nowrap}
 .skip{position:absolute; left:-999px; top:0}
 .skip:focus{left:1rem; top:1rem; background:var(--sun); color:#16252C; padding:.5rem .8rem; z-index:99}
 
@@ -204,7 +210,7 @@ h3{font:600 1.15rem/1.3 var(--display); margin:0 0 .35rem; letter-spacing:-.01em
   html[data-lang="es"] .metrics td:nth-child(4)::before{content:"Índice h"} html[data-lang="en"] .metrics td:nth-child(4)::before{content:"h-index"}
   html[data-lang="es"] .metrics td:nth-child(5)::before{content:"Otros"} html[data-lang="en"] .metrics td:nth-child(5)::before{content:"Other"}
 }
-.prod{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:0; border-top:2px solid var(--ink); margin:0}
+.prod{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:0; border-top:2px solid var(--ink); margin:0}
 .prod div{padding:1rem .2rem 1rem 0; border-bottom:1px solid var(--rule)}
 .prod dt{font:800 1.7rem/1 var(--display); color:var(--ink)}
 .prod dd{margin:.35rem 0 0; font:400 .9rem/1.35 var(--display); color:var(--ink-2); padding-right:1rem}
@@ -221,9 +227,10 @@ h3{font:600 1.15rem/1.3 var(--display); margin:0 0 .35rem; letter-spacing:-.01em
 .chip{font:600 .85rem/1 var(--display); border:1.5px solid var(--control); background:transparent; color:var(--ink-2); border-radius:999px; padding:.55rem .9rem; cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--bg)}
 .pubs{list-style:none; margin:0; padding:0}
-.pub{display:grid; grid-template-columns:4.2rem 1fr; gap:1rem; padding:1.05rem 0; border-bottom:1px solid var(--rule)}
+.pub{display:grid; grid-template-columns:4.7rem 1fr; gap:.9rem; padding:1.05rem 0; border-bottom:1px solid var(--rule)}
 .pub[hidden]{display:none}
 .pub .y{font:800 1.05rem/1.5 var(--display); color:var(--sea)}
+.pub .y small{display:block; font-weight:400; font-size:.76rem; line-height:1.35; color:var(--ink-2); white-space:nowrap}
 .pub > div{max-width:52em}
 .pub .t{font-weight:600; display:block; line-height:1.4}
 .pub .a{display:block; font-size:.95rem; color:var(--ink-2)}
@@ -232,12 +239,13 @@ h3{font:600 1.15rem/1.3 var(--display); margin:0 0 .35rem; letter-spacing:-.01em
 .pub .doi{font:400 .85rem/1.4 var(--display); word-break:break-all}
 .pub .oa{font:400 .85rem/1.4 var(--display); white-space:nowrap}
 .pub span.oa{color:var(--ink-2)}
-.books{margin-top:2.4rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.2rem 2rem}
-.books p{margin:0; font-size:.95rem; color:var(--ink-2)}
+.books{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:.95rem 2.6rem}
+.books p{margin:0; font-size:.95rem; line-height:1.55; color:var(--ink-2)}
 .books p i{color:var(--ink)}
-.books .doi{font:400 .85rem/1.4 var(--display); word-break:break-all}
+.books .doi{font:400 .85rem/1.4 var(--display); word-break:break-word}
 .data{margin-top:2.6rem}
 .data .books{margin-top:.7rem}
+.data .note{margin:0 0 .9rem}
 .more{margin-top:1.8rem; font:600 .95rem/1.5 var(--display)}
 
 /* proyectos */
@@ -253,6 +261,7 @@ h3{font:600 1.15rem/1.3 var(--display); margin:0 0 .35rem; letter-spacing:-.01em
 .webs > div{border-left:3px solid var(--sun); padding:.1rem 0 .1rem 1.1rem}
 .webs p{margin:0 0 .35rem; color:var(--ink-2)}
 .webs a{font:600 .92rem/1.6 var(--display)}
+.webs small{font:400 .82rem/1.6 var(--display); color:var(--ink-2); margin-left:.5rem}
 
 /* trayectoria */
 .tl{list-style:none; margin:0; padding:0; position:relative; max-width:860px}
@@ -286,6 +295,7 @@ address{font-style:normal; color:var(--ink-2); line-height:1.7}
 .social{display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; margin-top:1rem; font:600 .92rem/1.6 var(--display)}
 footer{border-top:1px solid var(--rule); padding:1.6rem 0 2.2rem; font:400 .82rem/1.5 var(--display); color:var(--ink-2)}
 footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem}
+.sprite{position:absolute}
 .px{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none}
 .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 /* iconos */
@@ -330,7 +340,7 @@ address a{display:inline-block; min-height:24px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<svg class="sprite" data-trozo="iconos" width="0" height="0" aria-hidden="true" focusable="false">
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></symbol>
   <symbol id="i-net" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.4 6.3l7.2.5M7.3 8.2l3.6 7.6M16.9 9.2l-3.7 6.7"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/><path d="M8 7h8M8 11h6"/></symbol>
@@ -360,7 +370,7 @@ address a{display:inline-block; min-height:24px}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#inicio">Fernández<span>-</span>Prados</a>
-    <nav class="nav" aria-label="Secciones" data-en="Sections">
+    <nav class="nav" data-trozo="menu" aria-label="Secciones" data-en="Sections">
       <a href="#investigacion"><span lang="es">Investigación</span><span lang="en">Research</span></a>
       <a href="#publicaciones"><span lang="es">Publicaciones</span><span lang="en">Publications</span></a>
       <a href="#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
@@ -379,7 +389,7 @@ address a{display:inline-block; min-height:24px}
 <main id="main">
 <div class="hero" id="inicio">
   <div class="wrap">
-    <div>
+    <div data-trozo="portada">
       <div class="id">
         <img src="jsprados.jpg" width="104" height="104" alt="Retrato de Juan Sebastián Fernández-Prados" data-en="Portrait of Juan Sebastián Fernández-Prados">
         <p><b><span lang="es">Catedrático de Sociología</span><span lang="en">Full Professor of Sociology</span></b><span lang="es">Universidad de Almería · CEMyRI</span><span lang="en">University of Almería · CEMyRI</span></p>
@@ -416,7 +426,7 @@ address a{display:inline-block; min-height:24px}
   </div>
 </div>
 
-<section id="indicadores" aria-labelledby="h-ind" data-produccion="2026-12-26">
+<section id="indicadores" aria-labelledby="h-ind">
   <div class="wrap">
     <h2 id="h-ind" class="hd"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span><span lang="es">Indicadores de producción e impacto</span><span lang="en">Output and impact indicators</span></h2>
     <p class="intro" lang="es">Cada base de datos indexa un universo distinto de revistas y libros, así que las cifras no se suman ni se comparan entre sí: se muestran por fuente y con su fecha de consulta.</p>
@@ -431,13 +441,14 @@ address a{display:inline-block; min-height:24px}
           <th scope="col"><span lang="es">Otros</span><span lang="en">Other</span></th>
           <th scope="col"><span lang="es">Fecha</span><span lang="en">Date</span></th>
         </tr></thead>
-        <tbody>
+        <tbody data-lista="indicadores">
           <tr><td><a href="https://www.webofscience.com/wos/author/rid/C-4922-2011"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg>Web of Science</a></td><td>46<small>Core Collection</small></td><td class="big">777</td><td class="big">13</td><td>100<small><span lang="es">registros totales</span><span lang="en">total records</span></small></td><td><time datetime="2026-12-25"><span lang="es">25/12/2026</span><span lang="en">25 Dec 2026</span></time></td></tr>
           <tr><td><a href="https://www.scopus.com/authid/detail.uri?authorId=6504753195"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg>Scopus</a></td><td>42</td><td class="big">975</td><td class="big">14</td><td>906<small><span lang="es">documentos citantes</span><span lang="en">citing documents</span></small></td><td><time datetime="2026-12-24"><span lang="es">24/12/2026</span><span lang="en">24 Dec 2026</span></time></td></tr>
           <tr><td><a href="https://scholar.google.com/citations?user=01toA6kAAAAJ"><svg class="ico" aria-hidden="true"><use href="#i-quote"/></svg>Google Scholar</a></td><td>197<span class="dia"><span lang="es">24/12/2026</span><span lang="en">24 Dec 2026</span></span></td><td class="big"><span lang="es">3.909</span><span lang="en">3,909</span></td><td class="big">26</td><td>50<small><span lang="es">índice i10</span><span lang="en">i10-index</span></small></td><td><time datetime="2026-12-25"><span lang="es">25/12/2026</span><span lang="en">25 Dec 2026</span></time></td></tr>
-          <tr><td><a href="https://openalex.org/authors/A5086168356"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>OpenAlex</a></td><td>175<small><span lang="es">obras</span><span lang="en">works</span></small></td><td class="big"><span lang="es">2.268</span><span lang="en">2,268</span></td><td class="big">20</td><td>36<small><span lang="es">índice i10</span><span lang="en">i10-index</span></small></td><td><time datetime="2026-12-26"><span lang="es">26/12/2026</span><span lang="en">26 Dec 2026</span></time></td></tr>
+          <tr><td><a href="https://openalex.org/authors/A5086168356"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>OpenAlex</a></td><td>175<small><span lang="es">obras</span><span lang="en">works</span></small></td><td class="big"><span lang="es">2.283</span><span lang="en">2,283</span></td><td class="big">21</td><td>36<small><span lang="es">índice i10</span><span lang="en">i10-index</span></small></td><td><time datetime="2026-12-30"><span lang="es">30/12/2026</span><span lang="en">30 Dec 2026</span></time></td></tr>
           <tr><td><a href="https://www.researchgate.net/profile/Juan-Fernandez-Prados-2"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>ResearchGate</a></td><td>220</td><td class="big"><span lang="es">2.212</span><span lang="en">2,212</span></td><td class="big">21</td><td><span lang="es">110.483</span><span lang="en">110,483</span><small><span lang="es">lecturas</span><span lang="en">reads</span></small></td><td><time datetime="2026-12-24"><span lang="es">24/12/2026</span><span lang="en">24 Dec 2026</span></time></td></tr>
-          <tr><td><a href="https://scite.ai/users/juan-sebastian-fernandez-prados-Pz0vQ/public"><svg class="ico" aria-hidden="true"><use href="#i-quote"/></svg>scite</a></td><td>55<small><span lang="es">publicaciones</span><span lang="en">publications</span></small><span class="dia"><span lang="es">12/12/2026</span><span lang="en">12 Dec 2026</span></span></td><td class="big">849<small><span lang="es">menciones recibidas</span><span lang="en">statements received</span></small></td><td><small><span lang="es">sin índice h</span><span lang="en">no h-index</span></small></td><td>890<small><span lang="es">menciones hechas</span><span lang="en">statements given</span></small><span class="dia"><span lang="es">12/12/2026</span><span lang="en">12 Dec 2026</span></span></td><td><time datetime="2026-12-25"><span lang="es">25/12/2026</span><span lang="en">25 Dec 2026</span></time></td></tr>
+          <tr><td><a href="https://www.semanticscholar.org/author/113007102"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Semantic Scholar</a></td><td>62</td><td class="big">877</td><td class="big">13</td><td>59<small><span lang="es">citas influyentes</span><span lang="en">influential citations</span></small></td><td><time datetime="2026-12-30"><span lang="es">30/12/2026</span><span lang="en">30 Dec 2026</span></time></td></tr>
+          <tr><td><a href="https://scite.ai/users/juan-sebastian-fernandez-prados-Pz0vQ/public"><svg class="ico" aria-hidden="true"><use href="#i-quote"/></svg>scite</a></td><td>35<small><span lang="es">con menciones</span><span lang="en">with statements</span></small></td><td class="big">849<small><span lang="es">menciones recibidas</span><span lang="en">statements received</span></small></td><td><small><span lang="es">sin índice h</span><span lang="en">no h-index</span></small></td><td>29<small><span lang="es">menciones de apoyo</span><span lang="en">supporting statements</span></small></td><td><time datetime="2026-12-30"><span lang="es">30/12/2026</span><span lang="en">30 Dec 2026</span></time></td></tr>
         </tbody>
       </table>
     </div>
@@ -448,8 +459,10 @@ address a{display:inline-block; min-height:24px}
       <div><dt data-cifra="produccion.comunicaciones">149</dt><dd><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span lang="es">comunicaciones en congresos, <span data-cifra="produccion.comunicaciones_internacionales">59</span> internacionales</span><span lang="en">conference papers, <span data-cifra="produccion.comunicaciones_internacionales">59</span> international</span></dd></div>
       <div><dt data-cifra="produccion.proyectos">51</dt><dd><svg class="ico" aria-hidden="true"><use href="#i-flask"/></svg><span lang="es">proyectos de investigación, <span data-cifra="produccion.proyectos_europeos">10</span> europeos y <span data-cifra="produccion.proyectos_ip">4</span> como IP</span><span lang="en">research projects, <span data-cifra="produccion.proyectos_europeos">10</span> European and <span data-cifra="produccion.proyectos_ip">4</span> as PI</span></dd></div>
       <div><dt>4</dt><dd><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg><span lang="es">sexenios de investigación (CNEAI): 1998-2003, 2004-2012, 2013-2018 y 2019-2024</span><span lang="en">six-year research periods (CNEAI): 1998-2003, 2004-2012, 2013-2018 and 2019-2024</span></dd></div>
+      <div><dt data-cifra="riual.obras">46</dt><dd><svg class="ico" aria-hidden="true"><use href="#i-archive"/></svg><span lang="es">trabajos en RiUAL, el repositorio de la UAL, con <span data-cifra="riual.descargas">15.129</span> descargas</span><span lang="en">works in RiUAL, the UAL repository, with <span data-cifra="riual.descargas">15,129</span> downloads</span></dd></div>
+      <div><dt data-cifra="orcid.revisiones">167</dt><dd><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span lang="es">revisiones por pares verificadas en ORCID, para <span data-cifra="orcid.revistas">54</span> revistas</span><span lang="en">verified peer reviews in ORCID, for <span data-cifra="orcid.revistas">54</span> journals</span></dd></div>
     </dl>
-    <p class="note"><span lang="es">Fuentes, consultadas en la fecha que indica cada fila: perfil de investigador de Web of Science (ResearcherID C-4922-2011), ficha de autor de Scopus (6504753195), y perfiles de Google Scholar, OpenAlex (A5086168356), ResearchGate y scite. Desde <span data-cifra="scholar.desde.anio">2021</span>, Google Scholar registra <span data-cifra="scholar.desde.citas">2.236</span> citas e índice h <span data-cifra="scholar.desde.h">22</span>. El Research Interest Score de ResearchGate es <span data-cifra="researchgate.interes">2.003</span>. OpenAlex cuenta obras de todo tipo, también datos y capítulos, y no es comparable con las otras fuentes. scite no cuenta documentos citantes, sino menciones de la cita dentro del texto (<i>citation statements</i>).</span><span lang="en">Sources, retrieved on the date shown in each row: Web of Science researcher profile (ResearcherID C-4922-2011), Scopus author profile (6504753195), and Google Scholar, OpenAlex (A5086168356), ResearchGate and scite profiles. Since <span data-cifra="scholar.desde.anio">2021</span>, Google Scholar records <span data-cifra="scholar.desde.citas">2,236</span> citations and an h-index of <span data-cifra="scholar.desde.h">22</span>. The ResearchGate Research Interest Score is <span data-cifra="researchgate.interes">2,003</span>. OpenAlex counts works of every type, including datasets and chapters, and is not comparable with the other sources. scite counts in-text citation statements, not citing documents.</span></p>
+    <p class="note"><span lang="es">Fuentes, consultadas en la fecha que indica cada fila: perfil de investigador de Web of Science (ResearcherID C-4922-2011), ficha de autor de Scopus (6504753195), y perfiles de Google Scholar, OpenAlex (A5086168356), ResearchGate, Semantic Scholar (113007102) y scite. Desde <span data-cifra="scholar.desde.anio">2021</span>, Google Scholar registra <span data-cifra="scholar.desde.citas">2.236</span> citas e índice h <span data-cifra="scholar.desde.h">22</span>. El Research Interest Score de ResearchGate es <span data-cifra="researchgate.interes">2.003</span>. OpenAlex cuenta obras de todo tipo, también datos y capítulos, y no es comparable con las otras fuentes. scite no cuenta documentos citantes, sino menciones de la cita dentro del texto (<i>citation statements</i>); la fila suma las de los DOI que hay en ORCID. Los totales de artículos, libros, capítulos, comunicaciones y proyectos salen de mi historial académico (<span data-dia="produccion.fecha">26/12/2026</span>); las descargas, de RiUAL (<span data-dia="riual.fecha">30/12/2026</span>), y las revisiones, de ORCID (<span data-dia="orcid.fecha">30/12/2026</span>), donde se cuentan una sola vez las que llegan por dos vías.</span><span lang="en">Sources, retrieved on the date shown in each row: Web of Science researcher profile (ResearcherID C-4922-2011), Scopus author profile (6504753195), and Google Scholar, OpenAlex (A5086168356), ResearchGate, Semantic Scholar (113007102) and scite profiles. Since <span data-cifra="scholar.desde.anio">2021</span>, Google Scholar records <span data-cifra="scholar.desde.citas">2,236</span> citations and an h-index of <span data-cifra="scholar.desde.h">22</span>. The ResearchGate Research Interest Score is <span data-cifra="researchgate.interes">2,003</span>. OpenAlex counts works of every type, including datasets and chapters, and is not comparable with the other sources. scite counts in-text citation statements, not citing documents; its row adds up those of the DOIs listed in ORCID. The totals for articles, books, chapters, conference papers and projects come from my academic record (<span data-dia="produccion.fecha">26 Dec 2026</span>); downloads, from RiUAL (<span data-dia="riual.fecha">30 Dec 2026</span>), and reviews, from ORCID (<span data-dia="orcid.fecha">30 Dec 2026</span>), where those recorded by two sources are counted once.</span></p>
   </div>
 </section>
 
@@ -496,8 +509,8 @@ address a{display:inline-block; min-height:24px}
 <section id="publicaciones" aria-labelledby="h-pub">
   <div class="wrap">
     <h2 id="h-pub" class="hd"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span><span lang="es">Publicaciones seleccionadas</span><span lang="en">Selected publications</span></h2>
-    <p class="intro" lang="es">Una selección de trabajos recientes y de los más citados. El DOI lleva a la versión de la editorial y «Texto en abierto», a la copia gratuita en RiUAL, el repositorio de la Universidad de Almería.</p>
-    <p class="intro" lang="en">A selection of recent and most-cited work. The DOI leads to the publisher’s version and “Open-access text” to the free copy in RiUAL, the University of Almería repository.</p>
+    <p class="intro" lang="es">Una selección de trabajos recientes y de los más citados. El DOI lleva a la versión de la editorial y «Texto en abierto», a la copia gratuita en RiUAL, el repositorio de la Universidad de Almería. Bajo el año van las citas que registra OpenAlex (<span data-dia="citas.fecha">30/12/2026</span>).</p>
+    <p class="intro" lang="en">A selection of recent and most-cited work. The DOI leads to the publisher’s version and “Open-access text” to the free copy in RiUAL, the University of Almería repository. Under each year, the citations recorded by OpenAlex (<span data-dia="citas.fecha">30 Dec 2026</span>).</p>
     <div class="filters" role="group" aria-label="Filtrar publicaciones" data-en="Filter publications">
       <button class="chip" type="button" data-f="all" aria-pressed="true"><span lang="es">Todas</span><span lang="en">All</span></button>
       <button class="chip" type="button" data-f="ia" aria-pressed="false"><span lang="es">IA y sociedad digital</span><span lang="en">AI and digital society</span></button>
@@ -507,29 +520,47 @@ address a{display:inline-block; min-height:24px}
       <button class="chip" type="button" data-f="ed" aria-pressed="false"><span lang="es">Educación</span><span lang="en">Education</span></button>
     </div>
     <ol class="pubs" reversed>
-      <li class="pub" data-tags="cd ed"><span class="y">2026</span><div><span class="t" lang="es-ES">Significados de ciudadanía digital en estudiantes de universidades estatales de Chile: un estudio desde las redes semánticas naturales<span class="new" data-fin="2027-06-30"><span lang="es">Nuevo</span><span lang="en">New</span></span></span><span class="a">Galván-Cabello, M. F., Tereucan-Angulo, J., Riquelme-Segura, L., <b>Fernández-Prados, J. S.</b>, Hauri-Opazo, S., &amp; Nogues-Solano, I.</span><span class="v"><i>Desde el Sur</i>, 18(4), e0079.</span> <a class="doi" href="https://doi.org/10.21142/DES-1804-2026-0079">doi.org/10.21142/DES-1804-2026-0079</a> · <a class="doi oa" href="https://hdl.handle.net/10835/22666"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
-      <li class="pub" data-tags="av"><span class="y">2026</span><div><span class="t" lang="en-GB">In-Person and Online Sexual Harassment in the Workplace Against Women in Europe: A Structural Multilevel Analysis and the Aggravated Risk of the Young Cohort</span><span class="a">Cuenca-Piqueras, C., González-Moreno, M. J., &amp; <b>Fernández-Prados, J. S.</b></span><span class="v"><i>Behavioral Sciences</i>, 16(8), 1309.</span> <a class="doi" href="https://doi.org/10.3390/bs16081309">doi.org/10.3390/bs16081309</a> · <span class="oa"><span lang="es">Abierto en la editorial</span><span lang="en">Open at the publisher</span></span></div></li>
-      <li class="pub" data-tags="ia av"><span class="y">2026</span><div><span class="t" lang="en-GB">Artificial intelligence in European healthcare: risk perceptions and regulatory challenges</span><span class="a"><b>Fernández-Prados, J. S.</b>, Lozano-Díaz, A., Latorre-Martínez, R., &amp; Torres-Haro, M. J.</span><span class="v"><i>Health, Risk &amp; Society</i>, 28(3-4), 112-131.</span> <a class="doi" href="https://doi.org/10.1080/13698575.2026.2638173">doi.org/10.1080/13698575.2026.2638173</a> · <a class="doi oa" href="https://hdl.handle.net/10835/21042"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
-      <li class="pub" data-tags="ed"><span class="y">2026</span><div><span class="t" lang="en-GB">‘Doing something that matters’: perceptions of social education students on the ‘Express PAR’ experience</span><span class="a">Cuenca-Piqueras, C., González-Moreno, M. J., &amp; <b>Fernández-Prados, J. S.</b></span><span class="v"><i>Educational Action Research</i>, 34(5), 763-780.</span> <a class="doi" href="https://doi.org/10.1080/09650792.2026.2639015">doi.org/10.1080/09650792.2026.2639015</a> · <a class="doi oa" href="https://hdl.handle.net/10835/21021"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
+      <li class="pub" data-tags="cd ed"><span class="y">2026<small data-citas="10.21142/DES-1804-2026-0079"></small></span><div><span class="t" lang="es-ES">Significados de ciudadanía digital en estudiantes de universidades estatales de Chile: un estudio desde las redes semánticas naturales<span class="new" data-fin="2027-06-30"><span lang="es">Nuevo</span><span lang="en">New</span></span></span><span class="a">Galván-Cabello, M. F., Tereucan-Angulo, J., Riquelme-Segura, L., <b>Fernández-Prados, J. S.</b>, Hauri-Opazo, S., &amp; Nogues-Solano, I.</span><span class="v"><i>Desde el Sur</i>, 18(4), e0079.</span> <a class="doi" href="https://doi.org/10.21142/DES-1804-2026-0079">doi.org/10.21142/DES-1804-2026-0079</a> · <a class="doi oa" href="https://hdl.handle.net/10835/22666"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
+      <li class="pub" data-tags="av"><span class="y">2026<small data-citas="10.3390/bs16081309"></small></span><div><span class="t" lang="en-GB">In-Person and Online Sexual Harassment in the Workplace Against Women in Europe: A Structural Multilevel Analysis and the Aggravated Risk of the Young Cohort</span><span class="a">Cuenca-Piqueras, C., González-Moreno, M. J., &amp; <b>Fernández-Prados, J. S.</b></span><span class="v"><i>Behavioral Sciences</i>, 16(8), 1309.</span> <a class="doi" href="https://doi.org/10.3390/bs16081309">doi.org/10.3390/bs16081309</a> · <a class="doi oa" href="https://hdl.handle.net/10835/22484"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
+      <li class="pub" data-tags="ia av"><span class="y">2026<small data-citas="10.1080/13698575.2026.2638173"><span lang="es">2 citas</span><span lang="en">2 citations</span></small></span><div><span class="t" lang="en-GB">Artificial intelligence in European healthcare: risk perceptions and regulatory challenges</span><span class="a"><b>Fernández-Prados, J. S.</b>, Lozano-Díaz, A., Latorre-Martínez, R., &amp; Torres-Haro, M. J.</span><span class="v"><i>Health, Risk &amp; Society</i>, 28(3-4), 112-131.</span> <a class="doi" href="https://doi.org/10.1080/13698575.2026.2638173">doi.org/10.1080/13698575.2026.2638173</a> · <a class="doi oa" href="https://hdl.handle.net/10835/21042"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
+      <li class="pub" data-tags="ed"><span class="y">2026<small data-citas="10.1080/09650792.2026.2639015"></small></span><div><span class="t" lang="en-GB">‘Doing something that matters’: perceptions of social education students on the ‘Express PAR’ experience</span><span class="a">Cuenca-Piqueras, C., González-Moreno, M. J., &amp; <b>Fernández-Prados, J. S.</b></span><span class="v"><i>Educational Action Research</i>, 34(5), 763-780.</span> <a class="doi" href="https://doi.org/10.1080/09650792.2026.2639015">doi.org/10.1080/09650792.2026.2639015</a> · <a class="doi oa" href="https://hdl.handle.net/10835/21021"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
       <li class="pub" data-tags="av"><span class="y">2026</span><div><span class="t" lang="es-ES">Decrecimiento en España: conocimiento, familiaridad y valoración</span><span class="a">López-Rodríguez, M. D., Lozano-Díaz, A., Rodríguez-Puertas, R., Bellido Cáceres, J. M., Franco, R., &amp; <b>Fernández-Prados, J. S.</b></span><span class="v"><span lang="es">En</span><span lang="en">In</span> J. C. Cámara Molina &amp; A. Cosano Ramos (<span lang="es">Coords.</span><span lang="en">Eds.</span>), <i lang="es-ES">Cambio tecnológico: realidades y espejismos en la adaptación de las organizaciones a la sociedad digital</i> (pp. 555-567). Dykinson. <span lang="es">DOI del libro:</span><span lang="en">Book DOI:</span></span> <a class="doi" href="https://doi.org/10.14679/5010">doi.org/10.14679/5010</a> · <a class="doi oa" href="https://hdl.handle.net/10835/22308"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
-      <li class="pub" data-tags="ia mi"><span class="y">2025</span><div><span class="t" lang="es-ES">Sesgo racial/étnico en sistemas de IA: revisión sistemática PRISMA de magnitud, dominios y estrategias de mitigación (2014–2025)</span><span class="a"><b>Fernández-Prados, J. S.</b>, Cara-Fernández, Y., &amp; Torres-Haro, M. J.</span><span class="v"><i>RIEM, Revista Internacional de Estudios Migratorios</i>, 15(1), 57-81.</span> <a class="doi" href="https://doi.org/10.25115/riem.v15i1.10970">doi.org/10.25115/riem.v15i1.10970</a> · <a class="doi oa" href="https://hdl.handle.net/10835/20176"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
-      <li class="pub" data-tags="ia ed"><span class="y">2025</span><div><span class="t" lang="es-ES">Percepciones de la inteligencia artificial en estudiantes universitarios. El rol de la ansiedad tecnológica y las competencias digitales</span><span class="a"><b>Fernández-Prados, J. S.</b>, Lozano-Díaz, A., Bellido-Cáceres, J. M., &amp; Martínez-Salvador, I.</span><span class="v"><i>Formación Universitaria</i>, 18(5), 115-124.</span> <a class="doi" href="https://doi.org/10.4067/S0718-50062025000500115">doi.org/10.4067/S0718-50062025000500115</a> · <a class="doi oa" href="https://hdl.handle.net/10835/20002"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
-      <li class="pub" data-tags="av"><span class="y">2025</span><div><span class="t" lang="en-GB">Generational Climate Engagement in Liquid Modernity: Eco-Anxiety, Environmental Activism and Pro-Environmental Behavior Among Older Adults in Spain</span><span class="a">López-Rodríguez, M. D., Lozano-Díaz, A., Rodríguez-Puertas, R., &amp; <b>Fernández-Prados, J. S.</b></span><span class="v"><i>Societies</i>, 15(10), 266.</span> <a class="doi" href="https://doi.org/10.3390/soc15100266">doi.org/10.3390/soc15100266</a> · <a class="doi oa" href="https://hdl.handle.net/10835/19976"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
+      <li class="pub" data-tags="ia mi"><span class="y">2025<small data-citas="10.25115/riem.v15i1.10970"><span lang="es">2 citas</span><span lang="en">2 citations</span></small></span><div><span class="t" lang="es-ES">Sesgo racial/étnico en sistemas de IA: revisión sistemática PRISMA de magnitud, dominios y estrategias de mitigación (2014–2025)</span><span class="a"><b>Fernández-Prados, J. S.</b>, Cara-Fernández, Y., &amp; Torres-Haro, M. J.</span><span class="v"><i>RIEM, Revista Internacional de Estudios Migratorios</i>, 15(1), 57-81.</span> <a class="doi" href="https://doi.org/10.25115/riem.v15i1.10970">doi.org/10.25115/riem.v15i1.10970</a> · <a class="doi oa" href="https://hdl.handle.net/10835/20176"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
+      <li class="pub" data-tags="ia ed"><span class="y">2025<small data-citas="10.4067/S0718-50062025000500115"><span lang="es">23 citas</span><span lang="en">23 citations</span></small></span><div><span class="t" lang="es-ES">Percepciones de la inteligencia artificial en estudiantes universitarios. El rol de la ansiedad tecnológica y las competencias digitales</span><span class="a"><b>Fernández-Prados, J. S.</b>, Lozano-Díaz, A., Bellido-Cáceres, J. M., &amp; Martínez-Salvador, I.</span><span class="v"><i>Formación Universitaria</i>, 18(5), 115-124.</span> <a class="doi" href="https://doi.org/10.4067/S0718-50062025000500115">doi.org/10.4067/S0718-50062025000500115</a> · <a class="doi oa" href="https://hdl.handle.net/10835/20002"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
+      <li class="pub" data-tags="av"><span class="y">2025<small data-citas="10.3390/soc15100266"><span lang="es">8 citas</span><span lang="en">8 citations</span></small></span><div><span class="t" lang="en-GB">Generational Climate Engagement in Liquid Modernity: Eco-Anxiety, Environmental Activism and Pro-Environmental Behavior Among Older Adults in Spain</span><span class="a">López-Rodríguez, M. D., Lozano-Díaz, A., Rodríguez-Puertas, R., &amp; <b>Fernández-Prados, J. S.</b></span><span class="v"><i>Societies</i>, 15(10), 266.</span> <a class="doi" href="https://doi.org/10.3390/soc15100266">doi.org/10.3390/soc15100266</a> · <a class="doi oa" href="https://hdl.handle.net/10835/19976"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
       <li class="pub" data-tags="ia cd"><span class="y">2025</span><div><span class="t" lang="es-ES">Participación cívica digital en la era de la inteligencia artificial: dilemas, transformaciones y horizontes</span><span class="a"><b>Fernández-Prados, J. S.</b></span><span class="v"><span lang="es">En</span><span lang="en">In</span> M. Hernández Pedreño (<span lang="es">Coord.</span><span lang="en">Ed.</span>), <i lang="es-ES">Inclusión digital: investigación, estrategias y respuestas desde la acción, la educación y las políticas públicas</i> (pp. 717-731). Dykinson. <span lang="es">DOI del libro:</span><span lang="en">Book DOI:</span></span> <a class="doi" href="https://doi.org/10.14679/4509">doi.org/10.14679/4509</a> · <a class="doi oa" href="https://hdl.handle.net/10835/20088"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
       <li class="pub" data-tags="ia"><span class="y">2025</span><div><span class="t" lang="es-ES">Los retos sociológicos de la inteligencia artificial: de la sociedad digital a la sociedad de la IA</span><span class="a"><b>Fernández-Prados, J. S.</b>, López Rodríguez, M. D., &amp; Torres Haro, M. J.</span><span class="v"><span lang="es">En</span><span lang="en">In</span> E. Gualda (Ed.), <i lang="es-ES">Sociedades en cambio: Treinta años navegando desde la globalización hasta la era de la inteligencia artificial</i> (pp. 247-252). Editorial Universidad de Huelva.</span> <a class="doi" href="https://hdl.handle.net/10835/20272">hdl.handle.net/10835/20272</a> · <span class="oa"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></span></div></li>
       <li class="pub" data-tags=""><span class="y">2025</span><div><span class="t" lang="es-ES">La sociología en la provincia de Almería: inicios, institucionalización académica e investigadora, y profesionalización</span><span class="a"><b>Fernández-Prados, J. S.</b>, &amp; González Moreno, M. J.</span><span class="v"><span lang="es">En</span><span lang="en">In</span> F. Morente Mejías (<span lang="es">Coord.</span><span lang="en">Ed.</span>), <i lang="es-ES">Historia y devenir de la sociología andaluza</i> (pp. 89-102). Comares.</span> <a class="doi" href="https://hdl.handle.net/10835/20183">hdl.handle.net/10835/20183</a> · <span class="oa"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></span></div></li>
-      <li class="pub" data-tags="cd ed"><span class="y">2024</span><div><span class="t" lang="en-GB">From crisis leadership to digital and inclusive leadership in the aftermath of the pandemic</span><span class="a">Lozano-Díaz, A., <b>Fernández-Prados, J. S.</b>, &amp; González-Martín, B.</span><span class="v"><i>School Leadership &amp; Management</i>, 44(4), 373-388.</span> <a class="doi" href="https://doi.org/10.1080/13632434.2024.2367985">doi.org/10.1080/13632434.2024.2367985</a> · <a class="doi oa" href="https://hdl.handle.net/10835/17112"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
-      <li class="pub" data-tags="av"><span class="y">2024</span><div><span class="t" lang="en-GB">Religious Beliefs and Socialization: An Empirical Study on the Transformation of Religiosity in Spain from 1998 to 2018</span><span class="a">Herranz de Rafael, G., &amp; <b>Fernández-Prados, J. S.</b></span><span class="v"><i>Religions</i>, 15(7), 848.</span> <a class="doi" href="https://doi.org/10.3390/rel15070848">doi.org/10.3390/rel15070848</a> · <a class="doi oa" href="https://hdl.handle.net/10835/17115"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
-      <li class="pub" data-tags="av"><span class="y">2023</span><div><span class="t" lang="en-GB">Approach to theoretical perspectives of “sexual harassment”: review and bibliometric analysis from social sciences</span><span class="a">Cuenca-Piqueras, C., <b>Fernández-Prados, J. S.</b>, &amp; González-Moreno, M. J.</span><span class="v"><i>Frontiers in Psychology</i>, 14, 1088469.</span> <a class="doi" href="https://doi.org/10.3389/fpsyg.2023.1088469">doi.org/10.3389/fpsyg.2023.1088469</a> · <a class="doi oa" href="https://hdl.handle.net/10835/15081"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
-      <li class="pub" data-tags="cd"><span class="y">2022</span><div><span class="t" lang="en-GB">Young digital citizenship in #FridaysForFuture</span><span class="a">Lozano-Díaz, A., &amp; <b>Fernández-Prados, J. S.</b></span><span class="v"><i>Review of Education, Pedagogy, and Cultural Studies</i>, 44(5), 447-468.</span> <a class="doi" href="https://doi.org/10.1080/10714413.2021.1929012">doi.org/10.1080/10714413.2021.1929012</a> · <a class="doi oa" href="https://hdl.handle.net/10835/17127"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
-      <li class="pub" data-tags="cd"><span class="y">2021</span><div><span class="t" lang="en-GB">Measuring Digital Citizenship: A Comparative Analysis</span><span class="a"><b>Fernández-Prados, J. S.</b>, Lozano-Díaz, A., &amp; Ainz-Galende, A.</span><span class="v"><i>Informatics</i>, 8(1), 18.</span> <a class="doi" href="https://doi.org/10.3390/informatics8010018">doi.org/10.3390/informatics8010018</a> · <a class="doi oa" href="https://hdl.handle.net/10835/10243"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
-      <li class="pub" data-tags="av"><span class="y">2021</span><div><span class="t" lang="en-GB">Factors explaining social resilience against COVID-19: the case of Spain</span><span class="a"><b>Fernández-Prados, J. S.</b>, Lozano-Díaz, A., &amp; Muyor-Rodríguez, J.</span><span class="v"><i>European Societies</i>, 23(sup1), S111-S121.</span> <a class="doi" href="https://doi.org/10.1080/14616696.2020.1818113">doi.org/10.1080/14616696.2020.1818113</a> · <a class="doi oa" href="https://hdl.handle.net/10835/16091"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
-      <li class="pub" data-tags="av ed"><span class="y">2021</span><div><span class="t" lang="en-GB">COVID-19 Fear, Resilience, Social Support, Anxiety, and Suicide among College Students in Spain</span><span class="a">Muyor-Rodríguez, J., Caravaca-Sánchez, F., &amp; <b>Fernández-Prados, J. S.</b></span><span class="v"><i>International Journal of Environmental Research and Public Health</i>, 18(15), 8156.</span> <a class="doi" href="https://doi.org/10.3390/ijerph18158156">doi.org/10.3390/ijerph18158156</a> · <a class="doi oa" href="https://hdl.handle.net/10835/12091"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
-      <li class="pub" data-tags="av ed"><span class="y">2020</span><div><span class="t" lang="es-ES">Impactos del confinamiento por el COVID-19 entre universitarios: Satisfacción Vital, Resiliencia y Capital Social Online</span><span class="a">Lozano-Díaz, A., <b>Fernández-Prados, J. S.</b>, Figueredo Canosa, V., &amp; Martínez Martínez, A. M.</span><span class="v"><i>International Journal of Sociology of Education</i>, 8(4), 79-104.</span> <a class="doi" href="https://doi.org/10.17583/rise.2020.5925">doi.org/10.17583/rise.2020.5925</a> · <span class="oa"><span lang="es">Abierto en la editorial</span><span lang="en">Open at the publisher</span></span></div></li>
-      <li class="pub" data-tags=""><span class="y">2019</span><div><span class="t" lang="en-GB">Six Collective Challenges for Sustainability of Almería Greenhouse Horticulture</span><span class="a">Castro, A. J., López-Rodríguez, M. D., Giagnocavo, C., … <b>Fernández-Prados, J. S.</b> … &amp; Valera, D. L. <span lang="es">(20 firmantes; el 15.º)</span><span lang="en">(20 authors; 15th)</span></span><span class="v"><i>International Journal of Environmental Research and Public Health</i>, 16(21), 4097.</span> <a class="doi" href="https://doi.org/10.3390/ijerph16214097">doi.org/10.3390/ijerph16214097</a> · <span class="oa"><span lang="es">Abierto en la editorial</span><span lang="en">Open at the publisher</span></span></div></li>
-      <li class="pub" data-tags="cd"><span class="y">2012</span><div><span class="t" lang="es-ES">Ciberactivismo: conceptualización, hipótesis y medida</span><span class="a"><b>Fernández-Prados, J. S.</b></span><span class="v"><i>Arbor</i>, 188(756), 631-639.</span> <a class="doi" href="https://doi.org/10.3989/arbor.2012.756n4001">doi.org/10.3989/arbor.2012.756n4001</a> · <span class="oa"><span lang="es">Abierto en la editorial</span><span lang="en">Open at the publisher</span></span></div></li>
-      <li class="pub" data-tags="mi"><span class="y">2005</span><div><span class="t" lang="en-GB">Relative Acculturation Extended Model (RAEM): New contributions with regard to the study of acculturation</span><span class="a">Navas, M., García, M. C., Sánchez, J., Rojas, A. J., Pumares, P., &amp; <b>Fernández-Prados, J. S.</b></span><span class="v"><i>International Journal of Intercultural Relations</i>, 29(1), 21-37.</span> <a class="doi" href="https://doi.org/10.1016/j.ijintrel.2005.04.001">doi.org/10.1016/j.ijintrel.2005.04.001</a></div></li>
+      <li class="pub" data-tags="cd ed"><span class="y">2024<small data-citas="10.1080/13632434.2024.2367985"><span lang="es">13 citas</span><span lang="en">13 citations</span></small></span><div><span class="t" lang="en-GB">From crisis leadership to digital and inclusive leadership in the aftermath of the pandemic</span><span class="a">Lozano-Díaz, A., <b>Fernández-Prados, J. S.</b>, &amp; González-Martín, B.</span><span class="v"><i>School Leadership &amp; Management</i>, 44(4), 373-388.</span> <a class="doi" href="https://doi.org/10.1080/13632434.2024.2367985">doi.org/10.1080/13632434.2024.2367985</a> · <a class="doi oa" href="https://hdl.handle.net/10835/17112"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
+      <li class="pub" data-tags="av"><span class="y">2024<small data-citas="10.3390/rel15070848"><span lang="es">12 citas</span><span lang="en">12 citations</span></small></span><div><span class="t" lang="en-GB">Religious Beliefs and Socialization: An Empirical Study on the Transformation of Religiosity in Spain from 1998 to 2018</span><span class="a">Herranz de Rafael, G., &amp; <b>Fernández-Prados, J. S.</b></span><span class="v"><i>Religions</i>, 15(7), 848.</span> <a class="doi" href="https://doi.org/10.3390/rel15070848">doi.org/10.3390/rel15070848</a> · <a class="doi oa" href="https://hdl.handle.net/10835/17115"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
+      <li class="pub" data-tags="av"><span class="y">2023<small data-citas="10.3389/fpsyg.2023.1088469"><span lang="es">20 citas</span><span lang="en">20 citations</span></small></span><div><span class="t" lang="en-GB">Approach to theoretical perspectives of “sexual harassment”: review and bibliometric analysis from social sciences</span><span class="a">Cuenca-Piqueras, C., <b>Fernández-Prados, J. S.</b>, &amp; González-Moreno, M. J.</span><span class="v"><i>Frontiers in Psychology</i>, 14, 1088469.</span> <a class="doi" href="https://doi.org/10.3389/fpsyg.2023.1088469">doi.org/10.3389/fpsyg.2023.1088469</a> · <a class="doi oa" href="https://hdl.handle.net/10835/15081"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
+      <li class="pub" data-tags="cd"><span class="y">2022<small data-citas="10.1080/10714413.2021.1929012"><span lang="es">22 citas</span><span lang="en">22 citations</span></small></span><div><span class="t" lang="en-GB">Young digital citizenship in #FridaysForFuture</span><span class="a">Lozano-Díaz, A., &amp; <b>Fernández-Prados, J. S.</b></span><span class="v"><i>Review of Education, Pedagogy, and Cultural Studies</i>, 44(5), 447-468.</span> <a class="doi" href="https://doi.org/10.1080/10714413.2021.1929012">doi.org/10.1080/10714413.2021.1929012</a> · <a class="doi oa" href="https://hdl.handle.net/10835/17127"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
+      <li class="pub" data-tags="cd"><span class="y">2021<small data-citas="10.3390/informatics8010018"><span lang="es">173 citas</span><span lang="en">173 citations</span></small></span><div><span class="t" lang="en-GB">Measuring Digital Citizenship: A Comparative Analysis</span><span class="a"><b>Fernández-Prados, J. S.</b>, Lozano-Díaz, A., &amp; Ainz-Galende, A.</span><span class="v"><i>Informatics</i>, 8(1), 18.</span> <a class="doi" href="https://doi.org/10.3390/informatics8010018">doi.org/10.3390/informatics8010018</a> · <a class="doi oa" href="https://hdl.handle.net/10835/10243"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
+      <li class="pub" data-tags="av"><span class="y">2021<small data-citas="10.1080/14616696.2020.1818113"><span lang="es">62 citas</span><span lang="en">62 citations</span></small></span><div><span class="t" lang="en-GB">Factors explaining social resilience against COVID-19: the case of Spain</span><span class="a"><b>Fernández-Prados, J. S.</b>, Lozano-Díaz, A., &amp; Muyor-Rodríguez, J.</span><span class="v"><i>European Societies</i>, 23(sup1), S111-S121.</span> <a class="doi" href="https://doi.org/10.1080/14616696.2020.1818113">doi.org/10.1080/14616696.2020.1818113</a> · <a class="doi oa" href="https://hdl.handle.net/10835/16091"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
+      <li class="pub" data-tags="av ed"><span class="y">2021<small data-citas="10.3390/ijerph18158156"><span lang="es">97 citas</span><span lang="en">97 citations</span></small></span><div><span class="t" lang="en-GB">COVID-19 Fear, Resilience, Social Support, Anxiety, and Suicide among College Students in Spain</span><span class="a">Muyor-Rodríguez, J., Caravaca-Sánchez, F., &amp; <b>Fernández-Prados, J. S.</b></span><span class="v"><i>International Journal of Environmental Research and Public Health</i>, 18(15), 8156.</span> <a class="doi" href="https://doi.org/10.3390/ijerph18158156">doi.org/10.3390/ijerph18158156</a> · <a class="doi oa" href="https://hdl.handle.net/10835/12091"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
+      <li class="pub" data-tags="av ed"><span class="y">2020<small data-citas="10.17583/rise.2020.5925"><span lang="es">286 citas</span><span lang="en">286 citations</span></small></span><div><span class="t" lang="es-ES">Impactos del confinamiento por el COVID-19 entre universitarios: Satisfacción Vital, Resiliencia y Capital Social Online</span><span class="a">Lozano-Díaz, A., <b>Fernández-Prados, J. S.</b>, Figueredo Canosa, V., &amp; Martínez Martínez, A. M.</span><span class="v"><i>International Journal of Sociology of Education</i>, 8(4), 79-104.</span> <a class="doi" href="https://doi.org/10.17583/rise.2020.5925">doi.org/10.17583/rise.2020.5925</a> · <a class="doi oa" href="https://hdl.handle.net/10835/16084"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
+      <li class="pub" data-tags=""><span class="y">2019<small data-citas="10.3390/ijerph16214097"><span lang="es">137 citas</span><span lang="en">137 citations</span></small></span><div><span class="t" lang="en-GB">Six Collective Challenges for Sustainability of Almería Greenhouse Horticulture</span><span class="a">Castro, A. J., López-Rodríguez, M. D., Giagnocavo, C., … <b>Fernández-Prados, J. S.</b> … &amp; Valera, D. L. <span lang="es">(20 firmantes; el 15.º)</span><span lang="en">(20 authors; 15th)</span></span><span class="v"><i>International Journal of Environmental Research and Public Health</i>, 16(21), 4097.</span> <a class="doi" href="https://doi.org/10.3390/ijerph16214097">doi.org/10.3390/ijerph16214097</a> · <a class="doi oa" href="https://hdl.handle.net/10835/7411"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></div></li>
+      <li class="pub" data-tags="cd"><span class="y">2012<small data-citas="10.3989/arbor.2012.756n4001"><span lang="es">94 citas</span><span lang="en">94 citations</span></small></span><div><span class="t" lang="es-ES">Ciberactivismo: conceptualización, hipótesis y medida</span><span class="a"><b>Fernández-Prados, J. S.</b></span><span class="v"><i>Arbor</i>, 188(756), 631-639.</span> <a class="doi" href="https://doi.org/10.3989/arbor.2012.756n4001">doi.org/10.3989/arbor.2012.756n4001</a> · <span class="oa"><span lang="es">Abierto en la editorial</span><span lang="en">Open at the publisher</span></span></div></li>
+      <li class="pub" data-tags="mi"><span class="y">2005<small data-citas="10.1016/j.ijintrel.2005.04.001"><span lang="es">558 citas</span><span lang="en">558 citations</span></small></span><div><span class="t" lang="en-GB">Relative Acculturation Extended Model (RAEM): New contributions with regard to the study of acculturation</span><span class="a">Navas, M., García, M. C., Sánchez, J., Rojas, A. J., Pumares, P., &amp; <b>Fernández-Prados, J. S.</b></span><span class="v"><i>International Journal of Intercultural Relations</i>, 29(1), 21-37.</span> <a class="doi" href="https://doi.org/10.1016/j.ijintrel.2005.04.001">doi.org/10.1016/j.ijintrel.2005.04.001</a></div></li>
     </ol>
+    <div class="data" id="recientes">
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg><span lang="es">Otros trabajos recientes</span><span lang="en">Other recent work</span></h3>
+      <p class="note" lang="es">Lo demás que recoge ORCID de este año y del anterior, y las presentaciones con DOI del último año. La lista se renueva sola y tiene <a href="https://jsprados.github.io/cv/novedades.xml">canal RSS</a>.</p>
+      <p class="note" lang="en">Everything else ORCID records for this year and last, plus presentations given a DOI in the past twelve months. The list updates itself and has an <a href="https://jsprados.github.io/cv/novedades.xml">RSS feed</a>.</p>
+      <div class="books" data-lista="recientes">
+        <p>Fernández-Prados, J. S., &amp; González Martín, B. (2026). Almería. <span lang="es">En</span><span lang="en">In</span> <i lang="es-ES">VI Informe. Observatorio de Desigualdad de Andalucía</i>. Editorial Universidad de Sevilla. <span lang="es">DOI del libro:</span><span lang="en">Book DOI:</span> <a class="doi" href="https://doi.org/10.12795/informes_11">doi.org/10.12795/informes_11</a></p>
+        <p>Fernández-Prados, J. S. (2026). <span lang="es-ES">Ciberactivismo y cibermovimientos sociales</span>. <span lang="es">En</span><span lang="en">In</span> <i lang="es-ES">Diez años de CIENCIAjazz</i>. Editorial Universidad de Almería. <a class="doi" href="https://doi.org/10.5281/zenodo.25405570">doi.org/10.5281/zenodo.25405570</a> · <a class="doi oa" href="https://hdl.handle.net/10835/27164"><span lang="es">Texto en abierto</span><span lang="en">Open-access text</span></a></p>
+        <p>Fernández-Prados, J. S., &amp; González Martín, B. (2026). <span lang="es-ES">Roquetas de Mar</span>. <span lang="es">En</span><span lang="en">In</span> <i lang="es-ES">VI Informe. Observatorio de Desigualdad de Andalucía</i>. Editorial Universidad de Sevilla. <span lang="es">DOI del libro:</span><span lang="en">Book DOI:</span> <a class="doi" href="https://doi.org/10.12795/informes_11">doi.org/10.12795/informes_11</a></p>
+        <p>Fernández-Prados, J. S., &amp; Lozano-Díaz, A. (2025). <span lang="es-ES">Análisis de los retos éticos y sesgos de género en la inteligencia artificial generativa</span>. <span lang="es">En</span><span lang="en">In</span> <i lang="es-ES">Medios y sociedad en transformación: Desafíos y narrativas de poder</i>. ESIC Editorial.</p>
+        <p>Fernández-Prados, J. S. (2025). <span lang="es-ES">Desigualdades sociales urbanas en Almería</span>. <span lang="es">En</span><span lang="en">In</span> <i lang="es-ES">V Informe del Observatorio de la Desigualdad de Andalucía</i>. Observatorio de la Desigualdad de Andalucía / Editorial Universidad de Sevilla. <span lang="es">DOI del libro:</span><span lang="en">Book DOI:</span> <a class="doi" href="https://doi.org/10.12795/informes_4">doi.org/10.12795/informes_4</a></p>
+        <p>Fernández-Prados, J. S., Latorre Martínez, R., Correa Blázquez, M., Martín Palomo, M. T., &amp; Muñoz Terrón, J. M. (2025). <span lang="es-ES">Inteligencia artificial en la sanidad europea: Percepciones de riesgo y desafíos regulatorios</span>. <span lang="es">En</span><span lang="en">In</span> <i lang="es-ES">Inclusión digital: Investigación, estrategias y respuestas desde la acción, la educación y las políticas públicas</i>. Dykinson. <span lang="es">DOI del libro:</span><span lang="en">Book DOI:</span> <a class="doi" href="https://doi.org/10.14679/4509">doi.org/10.14679/4509</a></p>
+        <p>Fernández-Prados, J. S., &amp; Asensio Pastor, M. I. (2025). <span lang="es-ES">La defensa de los derechos de la infancia en conflicto: El caso de la infancia y la educación en Palestina</span>. <span lang="es">En</span><span lang="en">In</span> <i lang="es-ES">Creciendo con sostenibilidad: Infancia, adolescencia y desarrollo integral</i>. Editorial Universitat Politècnica de València (edUPV). <span lang="es">DOI del libro:</span><span lang="en">Book DOI:</span> <a class="doi" href="https://doi.org/10.4995/IA.2025.623001">doi.org/10.4995/IA.2025.623001</a></p>
+        <p>Fernández-Prados, J. S. (2025). Prólogo. <span lang="es">En</span><span lang="en">In</span> <i lang="es-ES">Historia y devenir de la sociología andaluza</i>. Editorial Comares.</p>
+        <p>Correa Blázquez, M., Latorre Martínez, R., Martín Palomo, M. T., Lupión Lorente, M., Martínez Cortés, M. C., del Águila Martín, E., Fernández-Prados, J. S., &amp; Muñoz Terrón, J. M. (2025). <span lang="es-ES">Tecnocuidados en el entorno del smarthome con personas con daño cerebral sobrevenido</span>. <span lang="es">En</span><span lang="en">In</span> <i lang="es-ES">Inclusión digital: Investigación, estrategias y respuestas desde la acción, la educación y las políticas públicas</i>. Dykinson. <span lang="es">DOI del libro:</span><span lang="en">Book DOI:</span> <a class="doi" href="https://doi.org/10.14679/4509">doi.org/10.14679/4509</a></p>
+      </div>
+    </div>
+    <div class="data" id="libros">
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span lang="es">Libros</span><span lang="en">Books</span></h3>
     <div class="books">
       <p>Manzano Arrondo, V., Rojas Tejada, A. J., &amp; Fernández-Prados, J. S. (1996). <i lang="es-ES">Manual para encuestadores</i>. Ariel.</p>
       <p>Rojas Tejada, A. J., Fernández-Prados, J. S., &amp; Pérez Meléndez, C. (1998). <i lang="es-ES">Investigar mediante encuestas: fundamentos teóricos y aspectos prácticos</i>. Síntesis.</p>
@@ -537,12 +568,21 @@ address a{display:inline-block; min-height:24px}
       <p>Fernández-Prados, J. S. (2009). <i lang="es-ES">Asociacionismo y participación social en Andalucía</i>. Centro de Estudios Andaluces.</p>
       <p>Herranz de Rafael, G., Fernández-Prados, J. S., et al. (2012). <i lang="es-ES">Xenofobia en Andalucía. Análisis en municipios y ciudades con alta densidad de inmigrantes</i>. Centro de Estudios Andaluces.</p>
     </div>
+    </div>
     <div class="data" id="datos-abiertos">
       <h3><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg><span lang="es">Datos abiertos</span><span lang="en">Open data</span></h3>
-      <div class="books">
-        <p>Fernández-Prados, J. S. (2026). <i lang="es-ES">ATLAS ALMERÍA: Estadísticas interactivas por sección censal</i>. Zenodo. <a class="doi" href="https://doi.org/10.5281/zenodo.25206360">doi.org/10.5281/zenodo.25206360</a> · <a class="doi" href="https://atlasalmeria.es/">atlasalmeria.es</a></p>
-        <p>Fernández-Prados, J. S. (2026). <i lang="en-GB">Screening data for a systematic mapping of Scopus-indexed 2026 literature on artificial intelligence in Chinese education (SAMYRAD 2026, contribution 302)</i>. Mendeley Data. <a class="doi" href="https://doi.org/10.17632/3nx7ysk4my">doi.org/10.17632/3nx7ysk4my</a></p>
-        <p>Lozano-Díaz, A., López-Rodríguez, M. D., &amp; Fernández-Prados, J. S. (2026). <i lang="en-GB">Meta-analysis of the Hogg Eco-Anxiety Scale (HEAS)</i>. Mendeley Data. <a class="doi" href="https://doi.org/10.17632/fb9brbzcsv">doi.org/10.17632/fb9brbzcsv</a></p>
+      <div class="books" data-lista="conjuntos">
+        <p>Fernández-Prados, J. S. (2026). <i lang="es-ES">ATLAS ALMERÍA: Estadísticas interactivas por sección censal</i> (<span lang="es">versión</span><span lang="en">version</span> 1.6.0). Zenodo. <a class="doi" href="https://doi.org/10.5281/zenodo.25206360">doi.org/10.5281/zenodo.25206360</a> · <a class="doi" href="https://atlasalmeria.es/">atlasalmeria.es</a></p>
+        <p>Fernández-Prados, J. S. (2026). <i lang="en-GB">Screening data for a systematic mapping of Scopus-indexed 2026 literature on artificial intelligence in Chinese education (SAMYRAD 2026, contribution 302)</i> (<span lang="es">versión</span><span lang="en">version</span> 2). Mendeley Data. <a class="doi" href="https://doi.org/10.17632/3nx7ysk4my">doi.org/10.17632/3nx7ysk4my</a></p>
+        <p>Lozano Díaz, A., López-Rodríguez, M. D., &amp; Fernández-Prados, J. S. (2026). <i lang="en-GB">Meta-analysis of the Hogg Eco-Anxiety Scale (HEAS)</i>. Mendeley Data. <a class="doi" href="https://doi.org/10.17632/fb9brbzcsv">doi.org/10.17632/fb9brbzcsv</a></p>
+        <p>Fernández-Prados, J. S., Cara-Fernández, Y., &amp; Torres-Haro, M. J. (2025). <i lang="en-GB">Racial/Ethnic Bias in AI Systems: PRISMA Systematic Review of Magnitude, Domains, and Mitigation Strategies (2014–2025)</i>. Mendeley Data. <a class="doi" href="https://doi.org/10.17632/pjfmsy3d9s">doi.org/10.17632/pjfmsy3d9s</a></p>
+        <p>López-Rodríguez, M. D., Lozano Díaz, A., Rodríguez-Puertas, R., Bellido Cáceres, J. M., Franco, R., &amp; Fernández-Prados, J. S. (2025). <i lang="en-GB">Attitudes towards to Degrowth and Climate Change</i>. Mendeley Data. <a class="doi" href="https://doi.org/10.17632/ssc47ksxf4">doi.org/10.17632/ssc47ksxf4</a></p>
+        <p>Fernández-Prados, J. S., &amp; Lozano-Díaz, A. (2025). <i lang="es-ES">Estudio del impacto del confinamiento en estudiantes universitarios y su satisfacción vital, resiliencia y capital social online</i> (<span lang="es">versión</span><span lang="en">version</span> 2). Mendeley Data. <a class="doi" href="https://doi.org/10.17632/zb62c5snkm">doi.org/10.17632/zb62c5snkm</a></p>
+        <p>Fernández-Prados, J. S., &amp; Lozano Díaz, A. (2025). <i lang="es-ES">Actitudes hacia la Inteligencia Artificial, Ansiedad Digital y Competencias Digitales entre estudiantes universitarios</i> (<span lang="es">versión</span><span lang="en">version</span> 3). Mendeley Data. <a class="doi" href="https://doi.org/10.17632/2gwnjx729x">doi.org/10.17632/2gwnjx729x</a></p>
+        <p>Fernández-Prados, J. S., &amp; Lozano-Díaz, A. (2021). <i lang="en-GB">Comparative Study of Digital Citizenship Scales</i> (<span lang="es">versión</span><span lang="en">version</span> 2). Mendeley Data. <a class="doi" href="https://doi.org/10.17632/jdywv83dw4">doi.org/10.17632/jdywv83dw4</a></p>
+        <p>Muyor-Rodríguez, J., &amp; Fernández-Prados, J. S. (2020). <i lang="es-ES">Base de datos bibliográfica de documentos en Scopus "social sciences" con el término "care poli*" en países europeos y latinoamericanos</i>. Mendeley Data. <a class="doi" href="https://doi.org/10.17632/7dgcd8krhr">doi.org/10.17632/7dgcd8krhr</a></p>
+        <p>Fernández-Prados, J. S., &amp; Lozano-Díaz, A. (2020). <i lang="es-ES">Estudio de la Educación para los ODS y Ciudadanía Digital</i>. Mendeley Data. <a class="doi" href="https://doi.org/10.17632/3ytmd9jjyh">doi.org/10.17632/3ytmd9jjyh</a></p>
+        <p>Fernández-Prados, J. S., &amp; Lozano-Díaz, A. (2020). <i lang="es-ES">Escala de ciberactivismo entre estudiantes universitarios</i> (<span lang="es">versión</span><span lang="en">version</span> 2). Mendeley Data. <a class="doi" href="https://doi.org/10.17632/rjpwj7rx9y">doi.org/10.17632/rjpwj7rx9y</a></p>
       </div>
     </div>
     <p class="more"><span lang="es">Más producción en</span><span lang="en">More work on</span> <a href="https://orcid.org/0000-0002-7419-3998">ORCID</a>, <a href="https://cvn.fecyt.es/0000-0002-7419-3998"><span lang="es">CVN (FECYT, PDF)</span><span lang="en">CVN (FECYT, PDF)</span></a>, <a href="https://europa.eu/europass/eportfolio/screen/share/44cb7eea-2b27-4d25-b9a3-815bb3529a25?lang=en">Europass</a>, <a href="https://scholar.google.com/citations?user=01toA6kAAAAJ">Google Scholar</a>, <a href="https://dialnet.unirioja.es/servlet/autor?codigo=210311">Dialnet</a> <span lang="es">y</span><span lang="en">and</span> <a href="https://repositorio.ual.es/entities/person/546239f6-e0d1-47f2-9c0b-173edd56bef4">RiUAL</a>.</p>
@@ -600,9 +640,9 @@ address a{display:inline-block; min-height:24px}
       <div>
         <h3><svg class="ico" aria-hidden="true"><use href="#i-board"/></svg><span lang="es">Congresos</span><span lang="en">Conferences</span></h3>
         <ul>
-          <li><b><span lang="es-ES">De adversaria a aliada. Diseño docente en ciencias sociales para auditar la IA generativa y afirmar la deliberación democrática</span></b><span><span lang="es">13 a 15 de noviembre</span><span lang="en">13-15 November</span> · <span lang="es-ES">XXX Congreso de Sociología en Castilla-La Mancha (ACMS)</span>, Valdepeñas · <span lang="es">con</span><span lang="en">with</span> J. M. Bellido Cáceres, R. Mateos-Santos <span lang="es">y</span><span lang="en">and</span> M. J. González-Moreno</span></li>
+          <li><b><span lang="es-ES">De adversaria a aliada. Diseño docente en ciencias sociales para auditar la IA generativa y afirmar la deliberación democrática</span></b><span><span lang="es">13 a 15 de noviembre</span><span lang="en">13-15 November</span> · <span lang="es-ES">XXX Congreso de Sociología en Castilla-La Mancha (ACMS)</span>, Valdepeñas · <span lang="es">con</span><span lang="en">with</span> J. M. Bellido Cáceres, R. Mateos-Santos <span lang="es">y</span><span lang="en">and</span> M. J. González-Moreno · <a href="https://doi.org/10.13140/RG.2.2.31217.24169">doi.org/10.13140/RG.2.2.31217.24169</a></span></li>
           <li><b><span lang="en-GB">Digital Transformation and Systemic Architecture of Chinese Education: Trajectory and the AI + Education Plan Toward 2030</span></b><span><span lang="es">5 y 6 de octubre</span><span lang="en">5-6 October</span> · SAMYRAD 2026, <span lang="es">Sevilla</span><span lang="en">Seville</span> · <span lang="es">con</span><span lang="en">with</span> A. Lozano-Díaz, P. Amate-Núñez <span lang="es">y</span><span lang="en">and</span> C. Giani · <a href="https://doi.org/10.1109/SAMYRAD69721.2026.11802031">doi.org/10.1109/SAMYRAD69721.2026.11802031</a></span></li>
-          <li><b><span lang="es">Tres comunicaciones: negacionismo climático en España; religiosidad y soledad en las personas mayores, y narrativas sobre teorías de la conspiración y desinformación de los líderes políticos andaluces en X</span><span lang="en">Three papers: climate change denial in Spain; religiosity and loneliness among older people; and Andalusian political leaders’ narratives about conspiracy theories and disinformation on X</span></b><span><span lang="es">15 a 17 de julio</span><span lang="en">15-17 July</span> · <span lang="es-ES">XVI Congreso Español de Sociología (FES)</span>, Bilbao · <span lang="es">con varios coautores</span><span lang="en">with several co-authors</span></span></li>
+          <li><b><span lang="es">Tres comunicaciones: negacionismo climático en España; religiosidad y soledad en las personas mayores, y narrativas sobre teorías de la conspiración y desinformación de los líderes políticos andaluces en X</span><span lang="en">Three papers: climate change denial in Spain; religiosity and loneliness among older people; and Andalusian political leaders’ narratives about conspiracy theories and disinformation on X</span></b><span><span lang="es">15 a 17 de julio</span><span lang="en">15-17 July</span> · <span lang="es-ES">XVI Congreso Español de Sociología (FES)</span>, Bilbao · <span lang="es">con varios coautores</span><span lang="en">with several co-authors</span> · <span lang="es">negacionismo:</span><span lang="en">denial:</span> <a href="https://doi.org/10.13140/RG.2.2.29018.30409">doi.org/10.13140/RG.2.2.29018.30409</a> · <span lang="es">religiosidad:</span><span lang="en">religiosity:</span> <a href="https://doi.org/10.13140/RG.2.2.32373.74728">doi.org/10.13140/RG.2.2.32373.74728</a></span></li>
         </ul>
       </div>
       <div>
@@ -626,22 +666,22 @@ address a{display:inline-block; min-height:24px}
       <div>
         <h3><span lang="es">ASE. Algoritmos, Sociedad y Evidencia</span><span lang="en">ASE. Algorithms, Society and Evidence</span></h3>
         <p><span lang="es">Observatorio diario sobre inteligencia artificial y sociedad: edición automática con reseñas redactadas con IA, biblioteca, directorio de encuestas e instrumentos para el aula.</span><span lang="en">Daily observatory on artificial intelligence and society: an automated edition with AI-written summaries, a library, a survey directory and tools for the classroom.</span></p>
-        <a href="https://www.ase.es/">www.ase.es</a>
+        <a href="https://www.ase.es/">www.ase.es</a> <small><span lang="es">Última edición: <span data-dia="webs.ase">30/12/2026</span></span><span lang="en">Latest edition: <span data-dia="webs.ase">30 Dec 2026</span></span></small>
       </div>
       <div>
         <h3><span lang="es">Observatorio de peticiones</span><span lang="en">Petition Observatory</span></h3>
         <p><span lang="es">Observatorio bilingüe de peticiones en línea por país, tema y plataforma, con sesiones de clase y literatura académica sobre ciberactivismo.</span><span lang="en">Bilingual observatory of online petitions by country, topic and platform, with classroom sessions and academic literature on cyberactivism.</span></p>
-        <a href="https://www.ciberactivismo.es/">www.ciberactivismo.es</a>
+        <a href="https://www.ciberactivismo.es/">www.ciberactivismo.es</a> <small><span lang="es">Última actualización: <span data-dia="webs.ciberactivismo">30/12/2026</span></span><span lang="en">Last updated: <span data-dia="webs.ciberactivismo">30 Dec 2026</span></span></small>
       </div>
       <div>
         <h3><span lang="es">Ciudadanía Algorítmica</span><span lang="en">Algorithmic Citizenship</span></h3>
         <p><span lang="es">Web educativa para entender los algoritmos que nos clasifican y aprender a responderles, con laboratorio y sesiones de clase de 30, 50 y 90 minutos. En fase de prototipo.</span><span lang="en">Educational website for understanding the algorithms that classify us and learning to respond, with a lab and 30, 50 and 90-minute classroom sessions. Prototype stage.</span></p>
-        <a href="https://www.ciudadaniaalgoritmica.es/">www.ciudadaniaalgoritmica.es</a>
+        <a href="https://www.ciudadaniaalgoritmica.es/">www.ciudadaniaalgoritmica.es</a> <small><span lang="es">Última novedad: <span data-dia="webs.ciudadania">22/12/2026</span></span><span lang="en">Latest news: <span data-dia="webs.ciudadania">22 Dec 2026</span></span></small>
       </div>
       <div>
         <h3>Atlas Almería</h3>
         <p><span lang="es">Atlas estadístico interactivo de la provincia de Almería por sección censal, con datos oficiales y copia abierta en Zenodo.</span><span lang="en">Interactive statistical atlas of the province of Almería by census tract, using official data, with an open copy on Zenodo.</span></p>
-        <a href="https://atlasalmeria.es/">atlasalmeria.es</a>
+        <a href="https://atlasalmeria.es/">atlasalmeria.es</a> <small><span lang="es">Última versión: <span data-dia="webs.atlas">27/12/2026</span></span><span lang="en">Latest version: <span data-dia="webs.atlas">27 Dec 2026</span></span></small>
       </div>
     </div>
   </div>
@@ -719,7 +759,7 @@ address a{display:inline-block; min-height:24px}
         <ul lang="es">
           <li>Comités asesores de ANECA: sexenios (2023) y acreditaciones (2024).</li>
           <li>Evaluador de 22 proyectos de I+D+i para el Ministerio de Ciencia (2008-2022).</li>
-          <li>Revisor de al menos 100 artículos, más de 60 en revistas JCR; Web of Science registra 161 revisiones verificadas (24/12/2026).</li>
+          <li>Revisor de al menos 100 artículos, más de 60 en revistas JCR; ORCID registra <span data-cifra="orcid.revisiones">167</span> revisiones verificadas para <span data-cifra="orcid.revistas">54</span> revistas (<span data-dia="orcid.fecha">30/12/2026</span>).</li>
           <li>37 tribunales de tesis doctorales (6 como presidente) y 9 tribunales de plazas de profesorado universitario.</li>
           <li>Miembro desde 2002 del grupo SEJ-419, Grupo Indalo de Sociología Aplicada (GISA; «Sección Sociología» hasta 2021), y su investigador principal en 2019-2022.</li><li>Miembro de la Comisión de Dirección del CEMyRI desde 2015.</li>
           <li>Miembro del RC23 y del WG10 Digital Sociology de la ISA y del CI23 de la FES.</li>
@@ -728,7 +768,7 @@ address a{display:inline-block; min-height:24px}
         <ul lang="en">
           <li>ANECA advisory committees: six-year research periods (2023) and accreditation (2024).</li>
           <li>Reviewer of 22 R&amp;D projects for the Spanish Ministry of Science (2008-2022).</li>
-          <li>Reviewer of at least 100 articles, over 60 in JCR journals; Web of Science records 161 verified reviews (24 December 2026).</li>
+          <li>Reviewer of at least 100 articles, over 60 in JCR journals; ORCID records <span data-cifra="orcid.revisiones">167</span> verified reviews for <span data-cifra="orcid.revistas">54</span> journals (<span data-dia="orcid.fecha">30 Dec 2026</span>).</li>
           <li>37 doctoral examination panels (6 as chair) and 9 selection panels for university teaching posts.</li>
           <li>Member since 2002 of the SEJ-419 research group, Indalo Group of Applied Sociology (GISA; “Sección Sociología” until 2021), and its principal investigator in 2019-2022.</li><li>Member of the CEMyRI Steering Committee since 2015.</li>
           <li>Member of ISA RC23 and WG10 Digital Sociology, and of FES CI23.</li>
@@ -742,10 +782,10 @@ address a{display:inline-block; min-height:24px}
 <section id="perfiles" aria-labelledby="h-perf">
   <div class="wrap">
     <h2 id="h-perf" class="hd"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-id"/></svg></span><span lang="es">Perfiles e identificadores</span><span lang="en">Profiles and identifiers</span></h2>
-    <p class="intro" lang="es">El registro de referencia es ORCID; el resto de perfiles se sincronizan o enlazan a partir de él. Forma de firma normalizada: <b style="white-space:nowrap">Fernández-Prados, J. S.</b></p>
-    <p class="intro" lang="en">ORCID is the reference record; the other profiles are synchronised with or linked to it. Standard author name: <b style="white-space:nowrap">Fernández-Prados, J. S.</b></p>
+    <p class="intro" lang="es">El registro de referencia es ORCID; el resto de perfiles se sincronizan o enlazan a partir de él. Forma de firma normalizada: <b class="junto">Fernández-Prados, J. S.</b></p>
+    <p class="intro" lang="en">ORCID is the reference record; the other profiles are synchronised with or linked to it. Standard author name: <b class="junto">Fernández-Prados, J. S.</b></p>
     <div class="profiles">
-      <a href="https://orcid.org/0000-0002-7419-3998"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-id"/></svg></span><div><b>ORCID</b><span>0000-0002-7419-3998</span></div></a>
+      <a href="https://orcid.org/0000-0002-7419-3998"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-id"/></svg></span><div><b>ORCID</b><span>0000-0002-7419-3998</span><span><span data-cifra="orcid.obras">207</span> <span lang="es">obras</span><span lang="en">works</span></span></div></a>
       <a href="https://cvn.fecyt.es/0000-0002-7419-3998"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><div><b>CVN · FECYT</b><span><span lang="es">Currículum completo en formato normalizado (PDF)</span><span lang="en">Full CV in the standard Spanish format (PDF)</span></span></div></a>
       <a href="https://europa.eu/europass/eportfolio/screen/share/44cb7eea-2b27-4d25-b9a3-815bb3529a25?lang=en"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><div><b>Europass</b><span><span lang="es">Currículum en formato europeo</span><span lang="en">CV in the European format</span></span></div></a>
       <a href="https://www.webofscience.com/wos/author/rid/C-4922-2011"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><div><b>Web of Science</b><span>ResearcherID C-4922-2011</span></div></a>
@@ -758,12 +798,14 @@ address a{display:inline-block; min-height:24px}
       <a href="https://www.semanticscholar.org/author/113007102"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span><div><b>Semantic Scholar</b><span>113007102</span></div></a>
       <a href="https://app.dimensions.ai/details/entities/publication/author/ur.07453042242.00"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span><div><b>Dimensions</b><span>ur.07453042242.00</span></div></a>
       <a href="https://www.lens.org/lens/profile/664490102"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span><div><b>The Lens</b><span><span lang="es">Perfil de autor</span><span lang="en">Author profile</span></span></div></a>
+      <a href="https://scholarlyindex.com/scholar/SI-8b6b501c6109a0b6"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span><div><b>Scholarly Index</b><span>SI-8b6b501c6109a0b6</span></div></a>
       <a href="https://loop.frontiersin.org/people/723783/overview"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></span><div><b>Frontiers Loop</b><span>723783</span></div></a>
       <a href="https://brujula.ual.es/authors/283.html"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span><div><b>Brújula UAL</b><span><span lang="es">Portal de investigación de la UAL</span><span lang="en">UAL research portal</span></span></div></a>
-      <a href="https://repositorio.ual.es/entities/person/546239f6-e0d1-47f2-9c0b-173edd56bef4"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-archive"/></svg></span><div><b>RiUAL</b><span><span lang="es">Repositorio institucional, acceso abierto</span><span lang="en">Institutional open-access repository</span></span></div></a>
+      <a href="https://repositorio.ual.es/entities/person/546239f6-e0d1-47f2-9c0b-173edd56bef4"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-archive"/></svg></span><div><b>RiUAL</b><span><span lang="es">Repositorio institucional</span><span lang="en">Institutional repository</span></span><span><span data-cifra="riual.obras">46</span> <span lang="es">trabajos</span><span lang="en">works</span></span></div></a>
       <a href="https://openalex.org/authors/A5086168356"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg></span><div><b>OpenAlex</b><span>A5086168356</span></div></a>
       <a href="https://sciprofiles.com/profile/jsprados"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span><div><b>SciProfiles</b><span>jsprados</span></div></a>
       <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A%220000-0002-7419-3998%22"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-archive"/></svg></span><div><b>Zenodo</b><span><span lang="es">Depósitos vinculados a ORCID</span><span lang="en">ORCID-linked deposits</span></span></div></a>
+      <a href="https://osf.io/v3rhn/"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-flask"/></svg></span><div><b>OSF</b><span>osf.io/v3rhn</span></div></a>
       <a href="https://www.growkudos.com/profile/Juan_Sebasti%C3%A1n_Fern%C3%A1ndez_Prados"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></span><div><b>Kudos</b><span><span lang="es">Resúmenes divulgativos</span><span lang="en">Plain-language summaries</span></span></div></a>
       <a href="https://www.wikidata.org/wiki/Q58002997"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg></span><div><b>Wikidata</b><span>Q58002997</span></div></a>
       <a href="https://isni.org/isni/0000000116823448"><span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-id"/></svg></span><div><b>ISNI</b><span>0000 0001 1682 3448</span></div></a>
@@ -805,13 +847,89 @@ address a{display:inline-block; min-height:24px}
 <footer>
   <div class="wrap">
     <span>© Juan Sebastián Fernández-Prados</span>
-    <span><span lang="es">Actualizado el 26/12/2026</span><span lang="en">Updated 26 December 2026</span></span>
-    <span class="priv"><span lang="es">Sin cookies. La página pide las cifras a GitHub (jsprados.github.io) y cuenta las visitas con GoatCounter. Los dos reciben tu dirección IP; GoatCounter declara que no la guarda.</span><span lang="en">No cookies. The page requests the figures from GitHub (jsprados.github.io) and counts visits with GoatCounter. Both receive your IP address; GoatCounter states that it does not store it.</span></span>
+    <span data-trozo="fecha"><span lang="es">Actualizado el <span data-dia="ultima">30/12/2026</span></span><span lang="en">Updated <span data-dia="ultima">30 Dec 2026</span></span></span>
+    <span class="priv"><span lang="es">Sin cookies. La página pide su versión más reciente a GitHub (jsprados.github.io) y cuenta las visitas con GoatCounter. Los dos reciben tu dirección IP; GoatCounter declara que no la guarda.</span><span lang="en">No cookies. The page requests its latest version from GitHub (jsprados.github.io) and counts visits with GoatCounter. Both receive your IP address; GoatCounter states that it does not store it.</span></span>
     <span id="visits" hidden><span lang="es">Visitas: <b></b>. Contadas con GoatCounter, que no recoge datos personales identificables.</span><span lang="en">Visits: <b></b>. Counted with GoatCounter, which collects no personally identifiable data.</span></span>
   </div>
 </footer>
 
+<script>
+/* Pone la página al día. La copia maestra se renueva sola en https://github.com/jsprados/cv; aquí se compara trozo a trozo
+   con esta y se cambia lo que sea distinto. De lo que llega solo se copian las etiquetas y los atributos de estas listas:
+   ni programas, ni marcos, ni formularios, ni direcciones que no sean https. Si no llega, queda lo que hay escrito aquí. */
+(function(){
+  "use strict";
+  var MAESTRA = "https://jsprados.github.io/cv/vista/";
+  var ETIQUETAS = /^(a|address|article|b|br|button|caption|circle|dd|div|dl|dt|ellipse|h1|h2|h3|i|img|li|nav|ol|p|path|rect|section|small|span|strong|svg|symbol|table|tbody|td|th|thead|time|tr|ul|use)$/;
+  var ATRIBUTOS = /^(alt|aria-[a-z]+|class|cx|cy|d|data-[a-z]+|datetime|focusable|height|hidden|href|hreflang|id|lang|r|rel|reversed|role|rx|ry|scope|src|type|viewBox|width|x|y)$/;
+  var DIRECCIONES = /^(https:\/\/|mailto:|tel:|#|\.\/$|index(-en)?\.html$)/;
+  if (!window.fetch || !window.DOMParser || location.hostname === "jsprados.github.io") return;
 
+  function trozos(doc){
+    var t = {};
+    doc.querySelectorAll("main > section[id], [data-trozo]").forEach(function(e){ t[e.id || e.getAttribute("data-trozo")] = e; });
+    return t;
+  }
+  function copia(n){
+    if (n.nodeType === 3) return document.createTextNode(n.data);
+    if (n.nodeType !== 1 || !ETIQUETAS.test(n.localName)) return null;
+    var e = document.createElementNS(n.namespaceURI, n.localName);
+    [].forEach.call(n.attributes, function(a){
+      if (!ATRIBUTOS.test(a.name) || a.name === "href" && !DIRECCIONES.test(a.value)) return;
+      if (a.name !== "src") e.setAttribute(a.name, a.value);
+      else if (/^[\w-]+\.(jpg|png|webp)$/.test(a.value)) e.setAttribute("src", MAESTRA + a.value);
+    });
+    e.appendChild(contenido(n));
+    return e;
+  }
+  function contenido(n){
+    var f = document.createDocumentFragment();
+    n.childNodes.forEach(function(h){ var c = copia(h); if (c) f.appendChild(c); });
+    return f;
+  }
+
+  var mios = trozos(document), antes = {}, titulo = document.title, movida = false;
+  Object.keys(mios).forEach(function(k){ antes[k] = mios[k].innerHTML; });
+  ["wheel", "touchmove", "pointerdown", "keydown"].forEach(function(e){ addEventListener(e, function(){ movida = true; }, {passive:true, once:true}); });
+
+  function pon(doc){
+    var suyos = trozos(doc), main = document.getElementById("main"), previo = document.getElementById("inicio"), delante = null, y = 0, d;
+    if (!suyos.fecha || doc.querySelectorAll("main > section[id]").length < 5) return;      // no es la página, o ha llegado cortada
+    // Lo que se está leyendo se queda donde estaba, aunque cambie lo que hay por encima.
+    Object.keys(mios).forEach(function(k){
+      var alto = mios[k].getBoundingClientRect().top;
+      if (mios[k].parentNode === main && alto < innerHeight / 2){ delante = mios[k]; y = alto; }
+    });
+    document.documentElement.style.overflowAnchor = "none";
+    Object.keys(suyos).forEach(function(k){
+      var s = suyos[k], m = mios[k], esSeccion = s.parentNode.id === "main", f;
+      if (!m && !esSeccion) return;
+      if (!m) m = copia(s);
+      else if (antes[k] !== s.innerHTML){ f = contenido(s); m.textContent = ""; m.appendChild(f); }
+      if (esSeccion){ if (previo.nextElementSibling !== m) main.insertBefore(m, previo.nextSibling); previo = m; }
+    });
+    Object.keys(mios).forEach(function(k){ if (!suyos[k] && mios[k].parentNode === main) main.removeChild(mios[k]); });
+    var estilos = doc.querySelectorAll("style");
+    document.querySelectorAll("style").forEach(function(e, i){ if (estilos[i] && estilos[i].textContent !== e.textContent) e.textContent = estilos[i].textContent; });
+    var ficha = doc.querySelector('script[type="application/ld+json"]'), mia = document.querySelector('script[type="application/ld+json"]');
+    try { JSON.parse(ficha.textContent); mia.textContent = ficha.textContent; } catch (e) { /* queda la que hay */ }
+    if (document.title === titulo && doc.title) document.title = doc.title;
+    document.dispatchEvent(new Event("al-dia"));
+    var punto = !movida && location.hash && document.getElementById(location.hash.slice(1));
+    if (punto) punto.scrollIntoView({behavior: "instant"});
+    else if (delante && delante.parentNode && Math.abs(d = delante.getBoundingClientRect().top - y) > 1) scrollBy({top: d, behavior: "instant"});
+    document.documentElement.style.overflowAnchor = "";
+  }
+
+  var corte = window.AbortController ? new AbortController() : null;
+  if (corte) setTimeout(function(){ corte.abort(); }, 8000);
+  fetch(MAESTRA + (/index-en\.html$/.test(location.pathname) ? "index-en.html" : "index.html"),
+        {cache:"no-cache", credentials:"omit", referrerPolicy:"no-referrer", signal: corte ? corte.signal : undefined})
+    .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+    .then(function(h){ pon(new DOMParser().parseFromString(h, "text/html")); })
+    .catch(function(){ /* sin conexión con GitHub, queda lo que hay */ });
+})();
+</script>
 <script>
 (function(){
   "use strict";
@@ -820,46 +938,57 @@ address a{display:inline-block; min-height:24px}
   /* ---------- idioma ----------
      La versión inglesa tiene su propia dirección, index-en.html, que se genera a partir de este fichero.
      Aquí, ?lang=en enseña el inglés sin cambiar de página, para los enlaces que ya se hayan repartido. */
-  if (/[?&]lang=en\b/.test(location.search) && root.getAttribute("data-lang") === "es"){
+  var pideIngles = /[?&]lang=en\b/.test(location.search) && root.getAttribute("data-lang") === "es";
+  if (pideIngles){
     root.setAttribute("data-lang", "en"); root.setAttribute("lang", "en");
     document.title = document.querySelector("title").getAttribute("data-en");
-    document.querySelectorAll("body [data-en]").forEach(function(e){ e.setAttribute(e.tagName === "IMG" ? "alt" : "aria-label", e.getAttribute("data-en")); });
   }
   var aviso = document.getElementById("avisoEn");
   if (aviso && root.getAttribute("data-lang") === "es" && !/^(es|ca|gl|eu)\b/i.test(navigator.language || "es")) aviso.hidden = false;
 
-  /* ---------- lo que caduca: estado de los proyectos y rótulo de novedad ---------- */
-  var ahora = new Date(), hoy = new Date(ahora - ahora.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-  document.querySelectorAll("[data-fin]").forEach(function(e){
-    var ini = e.getAttribute("data-ini");
-    if (hoy > e.getAttribute("data-fin")){ e.parentNode.removeChild(e); return; }
-    if (ini) [["es", "Concedido", "En curso"], ["en", "Awarded", "Ongoing"]].forEach(function(t){
-      var x = e.querySelector('[lang="' + t[0] + '"]'); if (x) x.textContent = hoy < ini ? t[1] : t[2];
-    });
-  });
-
   /* ---------- filtro de publicaciones ---------- */
-  var chips = document.querySelectorAll(".chip");
-  var pubs = document.querySelectorAll(".pub");
-  chips.forEach(function(c){
-    c.addEventListener("click", function(){
-      var f = c.getAttribute("data-f");
-      chips.forEach(function(o){ o.setAttribute("aria-pressed", o === c ? "true" : "false"); });
-      pubs.forEach(function(p){
-        var tags = (p.getAttribute("data-tags") || "").split(" ");
-        p.hidden = !(f === "all" || tags.indexOf(f) > -1);
+  var filtro = "all";
+  function filtra(f){
+    filtro = f;
+    document.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-f") === f ? "true" : "false"); });
+    document.querySelectorAll(".pub").forEach(function(p){ p.hidden = f !== "all" && (p.getAttribute("data-tags") || "").split(" ").indexOf(f) < 0; });
+  }
+  document.addEventListener("click", function(ev){ var c = ev.target.closest && ev.target.closest(".chip"); if (c) filtra(c.getAttribute("data-f")); });
+
+  /* ---------- lo que depende del día: estado de los proyectos, rótulo de novedad y cifras viejas ----------
+     Se repite cuando la página se pone al día, porque lo que llega viene sin preparar. */
+  var DIAS = 45;   // una fila de la tabla con una fecha más antigua dice cuántos días tiene
+  function tramo(idioma, texto){ var s = document.createElement("span"); s.lang = idioma; s.textContent = texto; return s; }
+  function prepara(){
+    var ahora = new Date(), hoy = new Date(ahora - ahora.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    if (pideIngles) document.querySelectorAll("body [data-en]").forEach(function(e){ e.setAttribute(e.tagName === "IMG" ? "alt" : "aria-label", e.getAttribute("data-en")); });
+    document.querySelectorAll("[data-fin]").forEach(function(e){
+      var ini = e.getAttribute("data-ini");
+      if (hoy > e.getAttribute("data-fin")){ e.parentNode.removeChild(e); return; }
+      if (ini) [["es", "Concedido", "En curso"], ["en", "Awarded", "Ongoing"]].forEach(function(t){
+        var x = e.querySelector('[lang="' + t[0] + '"]'); if (x) x.textContent = hoy < ini ? t[1] : t[2];
       });
     });
-  });
+    document.querySelectorAll("#indicadores tbody time").forEach(function(t){
+      var dias = Math.floor((ahora - Date.parse(t.getAttribute("datetime"))) / 864e5), s;
+      if (!(dias > DIAS) || t.parentNode.querySelector(".viejo")) return;
+      s = document.createElement("span"); s.className = "dia viejo";
+      s.appendChild(tramo("es", "hace " + dias + " días")); s.appendChild(tramo("en", dias + " days ago"));
+      t.parentNode.appendChild(s);
+    });
+    filtra(filtro);
+  }
+  prepara();
+  document.addEventListener("al-dia", prepara);
 
   /* ---------- sección activa en la navegación ---------- */
-  var navLinks = document.querySelectorAll(".nav a"), aqui = "";
+  var aqui = "";
   if ("IntersectionObserver" in window){
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
         if (e.isIntersecting){
           aqui = e.target.id;
-          navLinks.forEach(function(a){
+          document.querySelectorAll(".nav a").forEach(function(a){
             var on = a.getAttribute("href") === "#" + e.target.id, n = a.parentNode;
             a.setAttribute("aria-current", on ? "true" : "false");
             if (on && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.offsetLeft - 16;
@@ -867,7 +996,9 @@ address a{display:inline-block; min-height:24px}
         }
       });
     }, {rootMargin:"-45% 0px -50% 0px"});
-    document.querySelectorAll("main section[id]").forEach(function(s){ io.observe(s); });
+    var observa = function(){ document.querySelectorAll("main section[id]").forEach(function(s){ io.observe(s); }); };
+    observa();
+    document.addEventListener("al-dia", observa);
   }
   document.querySelectorAll("a.lang").forEach(function(a){ a.addEventListener("click", function(){ if (aqui) a.hash = aqui; }); });   // cambia de lengua sin perder el sitio
 
@@ -1092,108 +1223,6 @@ address a{display:inline-block; min-height:24px}
     x.open("GET", base + "/counter/TOTAL.json");
     x.send();
   }catch(e){}
-})();
-</script>
-<!-- Cifras que se renuevan solas. Datos y programa: https://github.com/jsprados/cv -->
-<script>
-(function () {
-  "use strict";
-  var DATOS = "https://jsprados.github.io/cv/datos.json";
-  var FILAS = {
-    wos: "webofscience.com/wos/author", scopus: "scopus.com/authid",
-    scholar: "scholar.google.com/citations", openalex: "openalex.org/authors/",
-    researchgate: "researchgate.net/profile/", scite: "scite.ai/users/"
-  };
-  var CAMPOS = ["documentos", "citas", "h", "otros"];
-  var MESES = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
-  var DIAS = 45;   // una fila con una fecha mas antigua dice cuantos dias tiene
-  var seccion = document.getElementById("indicadores");
-  if (!seccion) { return; }
-
-  function entero(n) { return typeof n === "number" && n >= 0 && n < 1e7 && Math.floor(n) === n; }
-  function miles(n, punto) { return String(n).replace(/\B(?=(\d{3})+$)/g, punto); }
-  function partes(s) { return /^(\d{4})-(0\d|1[0-2])-([0-2]\d|3[01])$/.exec(String(s)); }
-  function tramo(idioma, texto) {
-    var s = document.createElement("span"); s.lang = idioma; s.textContent = texto; return s;
-  }
-
-  // La fecha, en espanol con cifras y en ingles con el mes en letras: 03/01/2027 se entiende de dos maneras.
-  function ponFecha(donde, s) {
-    var m = partes(s);
-    donde.appendChild(tramo("es", m[3] + "/" + m[2] + "/" + m[1]));
-    donde.appendChild(tramo("en", +m[3] + " " + MESES[m[2] - 1] + " " + m[1]));
-  }
-  function suFecha(tr) {
-    var t = tr.cells[5].querySelector("time");
-    return t ? t.getAttribute("datetime") : "";
-  }
-
-  // Escribe una cifra como texto y conserva la nota de la celda. Si es de otro dia, lo dice debajo.
-  function escribir(celda, n, otroDia) {
-    var nota = celda.querySelector("small"), s;
-    while (celda.firstChild) { celda.removeChild(celda.firstChild); }
-    if (n < 1000) { celda.appendChild(document.createTextNode(String(n))); }
-    else { celda.appendChild(tramo("es", miles(n, "."))); celda.appendChild(tramo("en", miles(n, ","))); }
-    if (nota) { celda.appendChild(nota); }
-    if (otroDia) { s = document.createElement("span"); s.className = "dia"; ponFecha(s, otroDia); celda.appendChild(s); }
-  }
-
-  // Todo o nada: una fila con un dato mal escrito, mas antiguo que el visible o futuro no se toca.
-  function fila(clave, d, limite) {
-    var enlace = seccion.querySelector('table a[href*="' + FILAS[clave] + '"]');
-    var tr = enlace && enlace.closest("tr"), t;
-    if (!d || !tr || tr.cells.length !== 6 || !partes(d.fecha)) { return false; }
-    if (d.fecha < suFecha(tr) || d.fecha > limite) { return false; }
-    if (!CAMPOS.every(function (c) { return d[c] === null || entero(d[c]); })) { return false; }
-    CAMPOS.forEach(function (c, i) {
-      var suya = (d.fechas || {})[c];
-      if (d[c] !== null) { escribir(tr.cells[i + 1], d[c], partes(suya) && suya < d.fecha ? suya : ""); }
-    });
-    t = document.createElement("time"); t.setAttribute("datetime", d.fecha); ponFecha(t, d.fecha);
-    while (tr.cells[5].firstChild) { tr.cells[5].removeChild(tr.cells[5].firstChild); }
-    tr.cells[5].appendChild(t);
-    return true;
-  }
-
-  // Las cifras sueltas del texto van marcadas: data-cifra="produccion.articulos". Todas las de un grupo o ninguna.
-  function sueltas(grupo, datos) {
-    var cambios = [], bien = true;
-    [].forEach.call(document.querySelectorAll('[data-cifra^="' + grupo + '."]'), function (e) {
-      var ruta = e.getAttribute("data-cifra").split(".").slice(1);
-      var n = ruta.reduce(function (o, k) { return o && o[k]; }, datos);
-      var idioma = e.closest("[lang]").lang;
-      if (!entero(n)) { bien = false; }
-      cambios.push([e, ruta[ruta.length - 1] === "anio" ? String(n) : miles(n, idioma.indexOf("en") === 0 ? "," : ".")]);
-    });
-    if (bien) { cambios.forEach(function (c) { c[0].textContent = c[1]; }); }
-  }
-
-  function vejez() {
-    [].forEach.call(seccion.querySelectorAll("table tbody tr"), function (tr) {
-      var dias = Math.floor((Date.now() - Date.parse(suFecha(tr))) / 864e5), s;
-      if (!(dias > DIAS)) { return; }
-      s = document.createElement("span"); s.className = "dia viejo";
-      s.appendChild(tramo("es", "hace " + dias + " d\u00edas"));
-      s.appendChild(tramo("en", dias + " days ago"));
-      tr.cells[5].appendChild(s);
-    });
-  }
-
-  function renovar(d) {
-    var i = d.indicadores || {}, p = d.produccion || {}, pagina = seccion.getAttribute("data-produccion") || "";
-    var limite = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
-    Object.keys(FILAS).forEach(function (c) { if (fila(c, i[c], limite)) { sueltas(c, i[c]); } });
-    if (partes(p.fecha) && p.fecha >= pagina && p.fecha <= limite) { sueltas("produccion", p); }
-  }
-
-  var corte = window.AbortController ? new AbortController() : null;
-  if (!window.fetch) { vejez(); return; }
-  if (corte) { setTimeout(function () { corte.abort(); }, 8000); }
-  fetch(DATOS, { cache: "no-cache", credentials: "omit", referrerPolicy: "no-referrer", signal: corte ? corte.signal : undefined })
-    .then(function (r) { if (!r.ok) { throw new Error("HTTP " + r.status); } return r.json(); })
-    .then(renovar)
-    .catch(function () { /* sin datos nuevos, quedan las cifras escritas en la pagina */ })
-    .then(vejez);
 })();
 </script>
 </body>
