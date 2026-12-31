@@ -52,10 +52,10 @@
     },
     "openalex": {
       "documentos": 175,
-      "citas": 2283,
+      "citas": 2286,
       "h": 21,
       "otros": 36,
-      "fecha": "2026-12-30",
+      "fecha": "2026-12-31",
       "via": "programa"
     },
     "researchgate": {
@@ -86,7 +86,7 @@
   },
   "registros": {
     "orcid": {
-      "fecha": "2026-12-30",
+      "fecha": "2026-12-31",
       "via": "programa",
       "obras": 207,
       "revisiones": 167,
@@ -1058,9 +1058,9 @@
       }
     },
     "webs": {
-      "fecha": "2026-12-30",
+      "fecha": "2026-12-31",
       "via": "programa",
-      "ase": "2026-12-30",
+      "ase": "2026-12-31",
       "ciberactivismo": "2026-12-30",
       "ciudadania": "2026-12-22",
       "atlas": "2026-12-27"
