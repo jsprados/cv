@@ -36,3 +36,14 @@ while inicio < total:
 if citas:
     n = sorted((int(c) for c in citas.values() if c is not None), reverse=True)
     print(f"documentos {len(citas)} de {total}, con citas leídas {len(n)}, citas {sum(n)}, h {sum(c >= i for i, c in enumerate(n, 1))}")
+
+for nombre, ruta in {
+    "búsqueda simple": "search/scopus?query=TITLE(sociology)&count=1",
+    "búsqueda, vista STANDARD": f"search/scopus?query=AU-ID({AUTOR})&count=1&view=STANDARD",
+    "búsqueda por ORCID": "search/scopus?query=ORCID(0000-0002-7419-3998)&count=1",
+    "búsqueda por DOI": "search/scopus?query=DOI(10.1016/j.chb.2020.106589)&count=1",
+    "ficha por DOI": "abstract/doi/10.1016/j.chb.2020.106589?view=META",
+}.items():
+    time.sleep(1)
+    estado, r = pedir(ruta)
+    print("variante,", nombre + ":", estado, r if estado != 200 else "responde")
