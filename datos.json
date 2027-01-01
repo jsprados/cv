@@ -52,10 +52,10 @@
     },
     "openalex": {
       "documentos": 175,
-      "citas": 2286,
+      "citas": 2287,
       "h": 21,
       "otros": 36,
-      "fecha": "2026-12-31",
+      "fecha": "2027-01-01",
       "via": "programa"
     },
     "researchgate": {
@@ -86,59 +86,12 @@
   },
   "registros": {
     "orcid": {
-      "fecha": "2026-12-31",
+      "fecha": "2027-01-01",
       "via": "programa",
       "obras": 207,
       "revisiones": 167,
       "revistas": 54,
       "recientes": [
-        {
-          "id": "192749161",
-          "anio": 2025,
-          "tipo": "journal-article",
-          "titulo": "Generational Climate Engagement in Liquid Modernity: Eco-Anxiety, Environmental Activism and Pro-Environmental Behavior Among Older Adults in Spain",
-          "en": "Societies",
-          "autores": [
-            "López-Rodríguez, M. D.",
-            "Lozano-Díaz, A.",
-            "Rodríguez-Puertas, R.",
-            "Fernández-Prados, J. S."
-          ],
-          "editorial": "",
-          "doi": "10.3390/soc15100266",
-          "doi_libro": "",
-          "alta": "2026-12-30"
-        },
-        {
-          "id": "209545145",
-          "anio": 2025,
-          "tipo": "journal-article",
-          "titulo": "Tecnofeudalismo: El sigiloso sucesor del capitalismo",
-          "en": "Revista Iberoamericana De Ciencia, Tecnología Y Sociedad - CTS",
-          "autores": [
-            "Fernández-Prados, J. S."
-          ],
-          "editorial": "",
-          "doi": "",
-          "doi_libro": "",
-          "alta": "2026-12-30"
-        },
-        {
-          "id": "197373266",
-          "anio": 2025,
-          "tipo": "journal-article",
-          "titulo": "Sesgo racial/étnico en sistemas de IA: revisión sistemática PRISMA de magnitud, dominios y estrategias de mitigación (2014–2025)",
-          "en": "RIEM - Revista Internacional de Estudios Migratorios",
-          "autores": [
-            "Fernández-Prados, J. S.",
-            "Cara-Fernández, Y.",
-            "Torres Haro, M. J."
-          ],
-          "editorial": "",
-          "doi": "10.25115/riem.v15i1.10970",
-          "doi_libro": "",
-          "alta": "2026-12-30"
-        },
         {
           "id": "207027809",
           "anio": 2026,
@@ -156,76 +109,19 @@
           "alta": "2026-12-30"
         },
         {
-          "id": "209545153",
-          "anio": 2025,
-          "tipo": "book-chapter",
-          "titulo": "Prólogo",
-          "en": "Historia y devenir de la sociología andaluza",
-          "autores": [
-            "Fernández-Prados, J. S."
-          ],
-          "editorial": "Editorial Comares",
-          "doi": "",
-          "doi_libro": "",
-          "alta": "2026-12-30"
-        },
-        {
-          "id": "209545146",
-          "anio": 2025,
-          "tipo": "book-chapter",
-          "titulo": "Análisis de los retos éticos y sesgos de género en la inteligencia artificial generativa",
-          "en": "Medios y sociedad en transformación: Desafíos y narrativas de poder",
+          "id": "207558747",
+          "anio": 2026,
+          "tipo": "journal-article",
+          "titulo": "Artificial intelligence in European healthcare: risk perceptions and regulatory challenges",
+          "en": "Health, Risk & Society",
           "autores": [
             "Fernández-Prados, J. S.",
-            "Lozano-Díaz, A."
+            "Lozano-Díaz, A.",
+            "Latorre-Martínez, R.",
+            "Torres-Haro, M. J."
           ],
-          "editorial": "ESIC Editorial",
-          "doi": "",
-          "doi_libro": "",
-          "alta": "2026-12-30"
-        },
-        {
-          "id": "209545150",
-          "anio": 2025,
-          "tipo": "book-chapter",
-          "titulo": "Los retos sociológicos de la inteligencia artificial: De la sociedad digital a la sociedad de la IA",
-          "en": "Sociedades en cambio: Treinta años navegando desde la globalización hasta la era de la inteligencia artificial",
-          "autores": [
-            "Fernández-Prados, J. S.",
-            "López Rodríguez, M. D.",
-            "Torres Haro, M. J."
-          ],
-          "editorial": "Editorial Universidad de Huelva",
-          "doi": "",
-          "doi_libro": "",
-          "alta": "2026-12-30"
-        },
-        {
-          "id": "209545151",
-          "anio": 2025,
-          "tipo": "book-chapter",
-          "titulo": "Participación cívica digital en la era de la inteligencia artificial: Dilemas, transformaciones y horizontes",
-          "en": "Inclusión digital: Investigación, estrategias y respuestas desde la acción, la educación y las políticas públicas",
-          "autores": [
-            "Fernández-Prados, J. S."
-          ],
-          "editorial": "Dykinson",
-          "doi": "",
-          "doi_libro": "10.14679/4509",
-          "alta": "2026-12-30"
-        },
-        {
-          "id": "209545156",
-          "anio": 2025,
-          "tipo": "book-chapter",
-          "titulo": "La sociología en la provincia de Almería: inicios, institucionalización académica e investigadora, y profesionalización",
-          "en": "Historia y devenir de la sociología andaluza",
-          "autores": [
-            "Fernández-Prados, J. S.",
-            "González Moreno, M. J."
-          ],
-          "editorial": "Editorial Comares",
-          "doi": "",
+          "editorial": "",
+          "doi": "10.1080/13698575.2026.2638173",
           "doi_libro": "",
           "alta": "2026-12-30"
         },
@@ -266,104 +162,36 @@
           "alta": "2026-12-30"
         },
         {
-          "id": "227740647",
-          "anio": 2025,
-          "tipo": "journal-article",
-          "titulo": "Percepciones de la inteligencia artificial en estudiantes universitarios. El rol de la ansiedad tecnológica y las competencias digitales",
-          "en": "Formación universitaria",
+          "id": "237559929",
+          "anio": 2026,
+          "tipo": "book-chapter",
+          "titulo": "Roquetas de Mar",
+          "en": "VI Informe. Observatorio de Desigualdad de Andalucía",
           "autores": [
             "Fernández-Prados, J. S.",
-            "Lozano-Díaz, A.",
-            "Bellido-Cáceres, J. M.",
-            "Martínez-Salvador, I."
+            "González Martín, B."
           ],
-          "editorial": "",
-          "doi": "10.4067/S0718-50062025000500115",
-          "doi_libro": "",
-          "alta": "2026-12-30"
-        },
-        {
-          "id": "209545152",
-          "anio": 2025,
-          "tipo": "book-chapter",
-          "titulo": "Desigualdades sociales urbanas en Almería",
-          "en": "V Informe del Observatorio de la Desigualdad de Andalucía",
-          "autores": [
-            "Fernández-Prados, J. S."
-          ],
-          "editorial": "Observatorio de la Desigualdad de Andalucía / Editorial Universidad de Sevilla",
+          "editorial": "Editorial Universidad de Sevilla",
           "doi": "",
-          "doi_libro": "10.12795/informes_4",
+          "doi_libro": "10.12795/informes_11",
           "alta": "2026-12-30"
         },
         {
-          "id": "209545148",
-          "anio": 2025,
-          "tipo": "book-chapter",
-          "titulo": "La defensa de los derechos de la infancia en conflicto: El caso de la infancia y la educación en Palestina",
-          "en": "Creciendo con sostenibilidad: Infancia, adolescencia y desarrollo integral",
-          "autores": [
-            "Fernández-Prados, J. S.",
-            "Asensio Pastor, M. I."
-          ],
-          "editorial": "Editorial Universitat Politècnica de València (edUPV)",
-          "doi": "",
-          "doi_libro": "10.4995/IA.2025.623001",
-          "alta": "2026-12-30"
-        },
-        {
-          "id": "209545154",
-          "anio": 2025,
-          "tipo": "book-chapter",
-          "titulo": "Tecnocuidados en el entorno del smarthome con personas con daño cerebral sobrevenido",
-          "en": "Inclusión digital: Investigación, estrategias y respuestas desde la acción, la educación y las políticas públicas",
-          "autores": [
-            "Correa Blázquez, M.",
-            "Latorre Martínez, R.",
-            "Martín Palomo, M. T.",
-            "Lupión Lorente, M.",
-            "Martínez Cortés, M. C.",
-            "del Águila Martín, E.",
-            "Fernández-Prados, J. S.",
-            "Muñoz Terrón, J. M."
-          ],
-          "editorial": "Dykinson",
-          "doi": "",
-          "doi_libro": "10.14679/4509",
-          "alta": "2026-12-30"
-        },
-        {
-          "id": "209545155",
-          "anio": 2025,
-          "tipo": "book-chapter",
-          "titulo": "Inteligencia artificial en la sanidad europea: Percepciones de riesgo y desafíos regulatorios",
-          "en": "Inclusión digital: Investigación, estrategias y respuestas desde la acción, la educación y las políticas públicas",
-          "autores": [
-            "Fernández-Prados, J. S.",
-            "Latorre Martínez, R.",
-            "Correa Blázquez, M.",
-            "Martín Palomo, M. T.",
-            "Muñoz Terrón, J. M."
-          ],
-          "editorial": "Dykinson",
-          "doi": "",
-          "doi_libro": "10.14679/4509",
-          "alta": "2026-12-30"
-        },
-        {
-          "id": "207558747",
+          "id": "237559933",
           "anio": 2026,
           "tipo": "journal-article",
-          "titulo": "Artificial intelligence in European healthcare: risk perceptions and regulatory challenges",
-          "en": "Health, Risk & Society",
+          "titulo": "Significados de ciudadanía digital en estudiantes de universidades estatales de Chile: un estudio desde las redes semánticas naturales",
+          "en": "Desde el Sur",
           "autores": [
+            "Galván-Cabello, M. F.",
+            "Tereucan-Angulo, J.",
+            "Riquelme-Segura, L.",
             "Fernández-Prados, J. S.",
-            "Lozano-Díaz, A.",
-            "Latorre-Martínez, R.",
-            "Torres-Haro, M. J."
+            "Hauri-Opazo, S.",
+            "Nogues-Solano, I."
           ],
           "editorial": "",
-          "doi": "10.1080/13698575.2026.2638173",
+          "doi": "10.21142/DES-1804-2026-0079",
           "doi_libro": "",
           "alta": "2026-12-30"
         },
@@ -402,36 +230,19 @@
           "alta": "2026-12-30"
         },
         {
-          "id": "237559929",
+          "id": "237559947",
           "anio": 2026,
-          "tipo": "book-chapter",
-          "titulo": "Roquetas de Mar",
-          "en": "VI Informe. Observatorio de Desigualdad de Andalucía",
+          "tipo": "conference-paper",
+          "titulo": "Digital Transformation and Systemic Architecture of Chinese Education: Trajectory and the AI + Education Plan Toward 2030",
+          "en": "2026 Smart Algorithms and Models: Your Reach to Advanced Dialogues (SAMYRAD)",
           "autores": [
             "Fernández-Prados, J. S.",
-            "González Martín, B."
+            "Lozano-Díaz, A.",
+            "Amate-Núñez, P.",
+            "Giani, C."
           ],
-          "editorial": "Editorial Universidad de Sevilla",
-          "doi": "",
-          "doi_libro": "10.12795/informes_11",
-          "alta": "2026-12-30"
-        },
-        {
-          "id": "237559933",
-          "anio": 2026,
-          "tipo": "journal-article",
-          "titulo": "Significados de ciudadanía digital en estudiantes de universidades estatales de Chile: un estudio desde las redes semánticas naturales",
-          "en": "Desde el Sur",
-          "autores": [
-            "Galván-Cabello, M. F.",
-            "Tereucan-Angulo, J.",
-            "Riquelme-Segura, L.",
-            "Fernández-Prados, J. S.",
-            "Hauri-Opazo, S.",
-            "Nogues-Solano, I."
-          ],
-          "editorial": "",
-          "doi": "10.21142/DES-1804-2026-0079",
+          "editorial": "IEEE",
+          "doi": "10.1109/samyrad69721.2026.11802031",
           "doi_libro": "",
           "alta": "2026-12-30"
         },
@@ -446,23 +257,6 @@
           ],
           "editorial": "Editorial Universidad de Almería",
           "doi": "10.5281/zenodo.25405570",
-          "doi_libro": "",
-          "alta": "2026-12-30"
-        },
-        {
-          "id": "237559947",
-          "anio": 2026,
-          "tipo": "conference-paper",
-          "titulo": "Digital Transformation and Systemic Architecture of Chinese Education: Trajectory and the AI + Education Plan Toward 2030",
-          "en": "2026 Smart Algorithms and Models: Your Reach to Advanced Dialogues (SAMYRAD)",
-          "autores": [
-            "Fernández-Prados, J. S.",
-            "Lozano-Díaz, A.",
-            "Amate-Núñez, P.",
-            "Giani, C."
-          ],
-          "editorial": "IEEE",
-          "doi": "10.1109/samyrad69721.2026.11802031",
           "doi_libro": "",
           "alta": "2026-12-30"
         }
@@ -1058,10 +852,10 @@
       }
     },
     "webs": {
-      "fecha": "2026-12-31",
+      "fecha": "2027-01-01",
       "via": "programa",
-      "ase": "2026-12-31",
-      "ciberactivismo": "2026-12-30",
+      "ase": "2027-01-01",
+      "ciberactivismo": "2027-01-01",
       "ciudadania": "2026-12-22",
       "atlas": "2026-12-27"
     }
