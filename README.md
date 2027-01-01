@@ -20,6 +20,7 @@ Copia maestra de <https://w3.ual.es/~jsprados/> y de los programas que la mantie
 | Filas de Semantic Scholar y de scite | Sus API. En scite se suman los DOI que hay en ORCID | Siete días |
 | Citas de cada publicación | API de OpenAlex | Siete días |
 | Trabajos y descargas en RiUAL, y enlace «Texto en abierto» donde falte | API de RiUAL | Siete días |
+| Documentos, citas e h de Web of Science | Starter API de Clarivate, con la clave del secreto `WOS_API_KEY` | Siete días |
 | Datos abiertos, y presentaciones con DOI del último año | DataCite y Mendeley Data | Siete días |
 | Rótulos «Concedido», «En curso» y «Nuevo», y aviso de cifra antigua | La fecha del día | Al abrir la página |
 | [Canal RSS](https://jsprados.github.io/cv/novedades.xml) | Los trabajos y los datos de arriba | Un día |
@@ -32,7 +33,8 @@ Una cifra que cambia más de lo normal no se publica: se queda la anterior y se 
 |---|---|---|
 | Google Scholar | A un programa le pide demostrar que no es un robot | `indicadores.scholar`, en `datos.json` |
 | ResearchGate | Sus [condiciones](https://www.researchgate.net/terms-of-service) no permiten leerlo con programas | `indicadores.researchgate` |
-| Web of Science y Scopus | Piden sesión o clave | `indicadores.wos` e `indicadores.scopus` |
+| Scopus | Pide sesión o clave | `indicadores.scopus` |
+| Registros totales de Web of Science, y la fila entera si falta la clave | La API no da ese total | `indicadores.wos` |
 | Totales de artículos, libros, capítulos, comunicaciones, proyectos y contratos | Salen del historial académico | `produccion` |
 | Trabajos que no deben salir | Lo decide el titular | `no_mostrar`: el DOI o el principio del título |
 | Los textos | Los escribe el titular | [`web/index.html`](web/index.html) |
