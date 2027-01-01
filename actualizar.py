@@ -8,6 +8,7 @@ Uso:  python3 actualizar.py [--aceptar]
   webs       fecha de la última edición de las cuatro webs                  cada día
   semantic   documentos, citas, h y citas influyentes                       cada semana
   scite      menciones recibidas y de apoyo, sumadas DOI a DOI              cada semana
+  scholar    documentos, citas, h e i10, por SerpApi y solo si hay clave    cada semana
   citas      citas en OpenAlex de cada publicación de la página             cada semana
   riual      obras en el repositorio, sus descargas y sus identificadores   cada semana
   datacite   conjuntos de datos y presentaciones con DOI                    cada semana
@@ -17,11 +18,13 @@ va a avisos.md, con el que el flujo de GitHub abre una incidencia. Con --aceptar
 publica igualmente, después de haberla comprobado en la fuente. Los trabajos nuevos van
 a nuevas.md, para que el titular lo sepa.
 
-No lee Google Scholar (a un programa le pide demostrar que no es un robot), ResearchGate
-(sus condiciones lo prohíben), Web of Science ni Scopus (piden sesión o clave). Esas filas
-no se tocan aquí: solo avisa cuando llevan demasiado tiempo sin cambiarse a mano.
+Google Scholar no tiene API. Se lee por un servicio ajeno, SerpApi, con la clave del titular
+en la variable SERPAPI_KEY; sin ella, la fila se cambia a mano, como las de ResearchGate (sus
+condiciones prohíben los programas), Web of Science y Scopus (piden sesión o clave). De las que
+se cambian a mano, aquí solo se avisa cuando llevan demasiado tiempo igual.
 """
 import json
+import os
 import re
 import sys
 import time
@@ -39,6 +42,7 @@ from zoneinfo import ZoneInfo
 ORCID = "0000-0002-7419-3998"
 OPENALEX = "A5086168356"
 SEMANTIC = "113007102"
+SCHOLAR = "01toA6kAAAAJ"
 RIUAL = "546239f6-e0d1-47f2-9c0b-173edd56bef4"
 ATLAS = "10.5281/zenodo.25206360"
 WEBS = {"ase": "https://www.ase.es/canales/diario.xml",
@@ -48,7 +52,7 @@ FIRMA = "Fernández-Prados, J. S."
 AGENTE = "cv-jsprados/1.0 (+https://github.com/jsprados/cv)"
 AQUI = Path(__file__).resolve().parent
 
-CADA = {"openalex": 1, "orcid": 1, "webs": 1, "semantic": 7, "scite": 7, "citas": 7, "riual": 7, "datacite": 7}
+CADA = {"openalex": 1, "orcid": 1, "webs": 1, "semantic": 7, "scite": 7, "scholar": 7, "citas": 7, "riual": 7, "datacite": 7}
 ALERTA = {1: 10, 7: 21}     # días sin lectura a partir de los que se avisa, según cada cuánto toca
 A_MANO = 45                 # lo mismo, para las fuentes que se cambian a mano
 PLAZO = 240                 # segundos para leer cada fuente: una muy lenta no debe dejar sin leer las demás
@@ -192,6 +196,38 @@ def leer_scite():
         "citas": sum(r["total"] for r in recuentos),
         "otros": sum(r["supporting"] for r in recuentos),
     }
+
+
+def leer_scholar():
+    """Las cifras del perfil de Google Scholar, por SerpApi. Los documentos se cuentan, de cien en cien.
+
+    La clave no puede salir en ningún error: los avisos van a una incidencia, que es pública.
+    """
+    clave = os.environ.get("SERPAPI_KEY", "").strip()
+    base = (f"https://serpapi.com/search.json?engine=google_scholar_author&author_id={SCHOLAR}"
+            f"&hl=en&num=100&api_key={quote(clave, safe='')}")      # con otro «hl» cambian los nombres de los campos
+    documentos, tabla = 0, {}
+    for inicio in range(0, 1000, 100):
+        pagina = pedir(f"{base}&start={inicio}")
+        estado = (pagina.get("search_metadata") or {}).get("status")
+        if estado != "Success" or (not inicio and pagina.get("error")):
+            raise ValueError(f"SerpApi no da el perfil (estado: {estado})")
+        if not inicio:
+            if not es_suyo((pagina.get("author") or {}).get("name") or "", estricto=True):
+                raise ValueError(f"el perfil {SCHOLAR} de Google Scholar no lleva el nombre del titular")
+            tabla = {campo: cifras for fila in pagina["cited_by"]["table"] for campo, cifras in fila.items()}
+        articulos = pagina.get("articles") or []
+        documentos += len(articulos)
+        if len(articulos) < 100:
+            break
+    desde = next(c for c in tabla["citations"] if re.fullmatch(r"since_\d{4}", c))
+    recientes = {"citas": tabla["citations"][desde], "h": tabla["h_index"][desde]}
+    cifras = {"documentos": documentos, "citas": tabla["citations"]["all"],
+              "h": tabla["h_index"]["all"], "otros": tabla["i10_index"]["all"]}
+    for campo, valor in recientes.items():
+        if type(valor) is not int or not 0 <= valor <= cifras[campo]:
+            raise ValueError(f"{campo} desde {desde[-4:]}: {valor!r} no encaja con el total")
+    return dict(cifras, desde={"anio": int(desde[-4:]), **recientes}, via="programa")
 
 
 def anio_de(obra):
@@ -353,6 +389,8 @@ def leer_webs():
 
 LECTORES = {"openalex": leer_openalex, "orcid": leer_orcid, "webs": leer_webs, "semantic": leer_semantic,
             "scite": leer_scite, "citas": leer_citas, "riual": leer_riual, "datacite": leer_datacite}
+if os.environ.get("SERPAPI_KEY", "").strip():
+    LECTORES["scholar"] = leer_scholar
 
 
 # ---------- reglas ----------

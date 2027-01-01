@@ -18,6 +18,7 @@ Copia maestra de <https://w3.ual.es/~jsprados/> y de los programas que la mantie
 | «Otros trabajos recientes», número de obras y revisiones | Registro público de ORCID. Lo que llega allí solo se lee en Crossref | Un día |
 | Última edición de ase.es, ciberactivismo.es, ciudadaniaalgoritmica.es y atlasalmeria.es | Sus canales RSS y Zenodo | Un día |
 | Filas de Semantic Scholar y de scite | Sus API. En scite se suman los DOI que hay en ORCID | Siete días |
+| Fila de Google Scholar | [SerpApi](https://serpapi.com/google-scholar-author-api), un servicio ajeno a Google, con la clave del secreto `SERPAPI_KEY` | Siete días |
 | Citas de cada publicación | API de OpenAlex | Siete días |
 | Trabajos y descargas en RiUAL, y enlace «Texto en abierto» donde falte | API de RiUAL | Siete días |
 | Datos abiertos, y presentaciones con DOI del último año | DataCite y Mendeley Data | Siete días |
@@ -30,8 +31,8 @@ Una cifra que cambia más de lo normal no se publica: se queda la anterior y se 
 
 | Qué | Por qué | Dónde |
 |---|---|---|
-| Google Scholar | A un programa le pide demostrar que no es un robot | `indicadores.scholar`, en `datos.json` |
-| ResearchGate | Sus [condiciones](https://www.researchgate.net/terms-of-service) no permiten leerlo con programas | `indicadores.researchgate` |
+| ResearchGate | Sus [condiciones](https://www.researchgate.net/terms-of-service) no permiten leerlo con programas | `indicadores.researchgate`, en `datos.json` |
+| Google Scholar, solo si se quita el secreto `SERPAPI_KEY` | No tiene API propia | `indicadores.scholar` |
 | Web of Science y Scopus | Piden sesión o clave | `indicadores.wos` e `indicadores.scopus` |
 | Totales de artículos, libros, capítulos, comunicaciones, proyectos y contratos | Salen del historial académico | `produccion` |
 | Trabajos que no deben salir | Lo decide el titular | `no_mostrar`: el DOI o el principio del título |

@@ -177,9 +177,13 @@ class Renovar(unittest.TestCase):
     def test_aviso_de_filas_a_mano(self):
         for f in self.d["indicadores"].values():
             f["fecha"] = "2026-12-25"
-        self.assertEqual(a.atrasadas(self.d, date(2027, 2, 8)), [])
-        avisos = a.atrasadas(self.d, date(2027, 2, 9))
-        self.assertEqual({x.split(":")[0] for x in avisos}, {"wos", "scopus", "scholar", "researchgate"})
+        mano = {"wos", "scopus", "researchgate"}
+        sin_clave = {f: leer for f, leer in a.LECTORES.items() if f != "scholar"}
+        for lectores, salen in ((sin_clave, mano | {"scholar"}), (dict(sin_clave, scholar=a.leer_scholar), mano)):
+            with patch.object(a, "LECTORES", lectores):
+                self.assertEqual(a.atrasadas(self.d, date(2027, 2, 8)), [])
+                avisos = a.atrasadas(self.d, date(2027, 2, 9))
+                self.assertEqual({x.split(":")[0] for x in avisos}, salen)
 
 
 class Lectores(unittest.TestCase):
@@ -195,6 +199,59 @@ class Lectores(unittest.TestCase):
                     return copy.deepcopy(r)
             raise AssertionError(url)
         return patch.object(a, "pedir", pedir)
+
+    def scholar(self, n=197, nombre="Juan Sebastián Fernández-Prados", **cambios):
+        """Lo que responde SerpApi a un perfil con «n» documentos, página a página."""
+        tabla = {"citations": {"all": 3950, "since_2022": 2100}, "h_index": {"all": 26, "since_2022": 21},
+                 "i10_index": {"all": 51, "since_2022": 40}}
+        tabla.update(cambios)
+        def pedir(url, cuerpo=None, json_=True):
+            self.assertIn("&hl=en&", url)
+            inicio = int(url.split("&start=")[1])
+            pagina = {"search_metadata": {"status": "Success"}, "author": {"name": nombre},
+                      "cited_by": {"table": [{c: v} for c, v in tabla.items()]}}
+            quedan = min(100, n - inicio)
+            return dict(pagina, articles=[{}] * quedan) if quedan > 0 else dict(pagina, error="no results")
+        return patch.object(a, "pedir", pedir)
+
+    def test_scholar(self):
+        for n in (197, 200, 99):
+            with self.scholar(n):
+                self.assertEqual(a.leer_scholar(), {"documentos": n, "citas": 3950, "h": 26, "otros": 51, "via": "programa",
+                                                    "desde": {"anio": 2022, "citas": 2100, "h": 21}})
+        with self.scholar(n=0), self.assertRaises(ValueError):
+            a.leer_scholar()
+        with self.scholar(nombre="Manuel Fernández Prados"), self.assertRaises(ValueError):
+            a.leer_scholar()
+        with self.scholar(h_index={"all": 26, "since_2022": 27}), self.assertRaises(ValueError):
+            a.leer_scholar()
+
+    def test_scholar_que_falla_no_toca_la_fila(self):
+        """Ni un error de SerpApi ni otros nombres de campos ni media lista cambian lo publicado."""
+        otros_nombres = {"search_metadata": {"status": "Success"}, "author": {"name": "Juan Sebastián Fernández-Prados"},
+                         "articles": [{}] * 9, "cited_by": {"table": [{"citas": {"all": 1}}, {"indice_h": {"all": 1}}]}}
+        for malo in ({"error": "x"}, {"search_metadata": {"status": "Error"}}, {}, otros_nombres, HTTPError("", 401, "", {}, None)):
+            d = copy.deepcopy(DATOS)
+            with self.subTest(str(malo)[:40]), self.con({"https://serpapi.com/": malo}):
+                a.renovar(d, date(2027, 6, 1), {"scholar": a.leer_scholar})
+                self.assertEqual(d, DATOS)
+        d = copy.deepcopy(DATOS)
+        d["indicadores"]["scholar"].update(documentos=197, citas=3909, h=26, otros=50, fecha="2026-12-25")
+        antes = copy.deepcopy(d)
+        with self.scholar(n=100):
+            _, avisos, _ = a.renovar(d, date(2027, 1, 1), {"scholar": a.leer_scholar})
+        self.assertEqual((d, len(avisos)), (antes, 1))
+
+    def test_la_clave_de_serpapi_no_sale_en_los_errores(self):
+        """Los avisos son públicos. Una clave pegada con espacios o saltos no debe romper la dirección, que saldría en el error."""
+        d = copy.deepcopy(DATOS)
+        d["indicadores"]["scholar"]["fecha"] = "2026-01-01"
+        for fallo in (HTTPError("https://serpapi.com/?api_key=SECRETA", 401, "Unauthorized", {}, None), None):
+            with patch.dict("os.environ", SERPAPI_KEY=" SECRETA\nDOS "), patch.object(a.time, "sleep"), \
+                 patch.object(a, "urlopen", side_effect=fallo or (lambda p, timeout: BytesIO(b'{"error": "SECRETA"}'))) as red:
+                hecho, avisos, _ = a.renovar(d, date(2027, 1, 1), {"scholar": a.leer_scholar})
+            self.assertEqual((len(avisos), "SECRETA" in "".join(hecho + avisos)), (1, False))
+            self.assertRegex(red.call_args[0][0].full_url, r"^[!-~]+$")
 
     def test_nombres(self):
         for nombre, sale in (("Fernández-Prados, Juan Sebastián", a.FIRMA), ("Juan S. Fernández Prados", a.FIRMA),
