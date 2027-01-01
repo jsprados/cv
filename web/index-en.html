@@ -22,14 +22,38 @@
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E4D64">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230E4D64'/%3E%3Ccircle%20cx='20'%20cy='22'%20r='6'%20fill='%23E0A42B'/%3E%3Ccircle%20cx='44'%20cy='20'%20r='5'%20fill='%23fff'/%3E%3Ccircle%20cx='32'%20cy='44'%20r='7'%20fill='%23fff'/%3E%3Cpath%20d='M20%2022L44%2020L32%2044Z'%20fill='none'%20stroke='%23fff'%20stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+/* Fondo claro u oscuro, con un botón. Va aquí, antes que los estilos, para que no se vea primero el otro fondo. Mientras nadie elige, manda
+   el dispositivo; volver al suyo borra lo elegido, que solo se guarda en este navegador. */
+(function(){
+  "use strict";
+  var r = document.documentElement, K = "fondo", disp = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
+  if (!disp) return;
+  var L = r.getAttribute("data-lang") === "en" ? ["Switch to dark background", "Switch to light background"] : ["Cambiar a fondo oscuro", "Cambiar a fondo claro"];
+  function oscuro(){ var t = r.getAttribute("data-theme"); return t ? t === "dark" : disp.matches; }
+  function rotula(){ var b = document.getElementById("tema"); if (!b) return; b.hidden = false; b.title = L[oscuro() ? 1 : 0]; b.setAttribute("aria-label", b.title); b.classList.toggle("noche", oscuro()); if (window.__socio) window.__socio.redraw(); }
+  function pon(t){ if (t) r.setAttribute("data-theme", t); else r.removeAttribute("data-theme"); rotula(); }
+  function lee(){ var t = null; try { t = localStorage.getItem(K); } catch(e){} pon(t === "dark" || t === "light" ? t : ""); }
+  lee(); document.addEventListener("DOMContentLoaded", rotula);
+  if (disp.addEventListener) disp.addEventListener("change", rotula);
+  addEventListener("storage", lee); addEventListener("pageshow", function(e){ if (e.persisted) lee(); });
+  document.addEventListener("click", function(e){
+    if (!e.target.closest || !e.target.closest("#tema")) return;
+    var o = !oscuro(), t = o === disp.matches ? "" : o ? "dark" : "light"; pon(t);
+    try { if (t) localStorage.setItem(K, t); else localStorage.removeItem(K); } catch(x){}
+  });
+})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   "url": "https://w3.ual.es/~jsprados/index-en.html",
   "inLanguage": "en",
-  "dateModified": "2026-12-30",
+  "dateModified": "2027-01-01",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://w3.ual.es/~jsprados/#persona",
@@ -118,8 +142,10 @@
   color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0F1D24; --surface:#142833; --ink:#E4EBE7; --ink-2:#A3B3B2; --sea:#7CC0D6; --sea-2:#9AD3E5; --agave:#93B9A0; --sun:#F0BC52; --rule:#284049; --control:#5C7C87;}
+  :root:not([data-theme=light]){--bg:#0F1D24; --surface:#142833; --ink:#E4EBE7; --ink-2:#A3B3B2; --sea:#7CC0D6; --sea-2:#9AD3E5; --agave:#93B9A0; --sun:#F0BC52; --rule:#284049; --control:#5C7C87;}
 }
+:root[data-theme=dark]{--bg:#0F1D24; --surface:#142833; --ink:#E4EBE7; --ink-2:#A3B3B2; --sea:#7CC0D6; --sea-2:#9AD3E5; --agave:#93B9A0; --sun:#F0BC52; --rule:#284049; --control:#5C7C87; color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth; scroll-padding-top:4.5rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -136,15 +162,19 @@ html[data-lang="es"] [lang="en"], html[data-lang="en"] [lang="es"]{display:none 
 
 /* barra superior */
 .top{position:sticky; top:0; z-index:20; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--rule); padding-top:env(safe-area-inset-top,0px)}
-.top .wrap{display:flex; align-items:center; gap:1.25rem; height:3.6rem}
+.top .wrap{display:flex; align-items:center; gap:1.1rem; height:3.6rem}
 .brand{font:800 1.05rem/1 var(--display); color:var(--ink); text-decoration:none; letter-spacing:-.01em; white-space:nowrap}
 .brand span{color:var(--sea)}
-.nav{display:flex; gap:1.1rem; margin-left:auto; margin-right:-.25rem; overflow-x:auto; scrollbar-width:none}
+.nav{display:flex; gap:1rem; margin-left:auto; margin-right:-.25rem; overflow-x:auto; scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
 .nav a{font:600 .9rem/1 var(--display); color:var(--ink-2); text-decoration:none; white-space:nowrap; padding:.4rem 0; border-bottom:2px solid transparent}
 .nav a:hover,.nav a[aria-current="true"]{color:var(--ink); border-bottom-color:var(--sun)}
 .lang{display:inline-block; text-decoration:none; font:600 .85rem/1 var(--display); background:none; border:1px solid var(--control); color:var(--ink); border-radius:999px; padding:.45rem .8rem; cursor:pointer; white-space:nowrap}
 .lang:hover{border-color:var(--sea)}
+.tema{flex:none; width:2.5rem; height:2.5rem; margin:0 -.55rem 0 -.35rem; padding:.55rem; background:none; border:0; border-radius:50%; color:var(--ink); cursor:pointer}
+.tema[hidden]{display:block; visibility:hidden} .tema:hover{color:var(--sea)}
+.tema svg{display:block; width:100%; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.tema .sol,.tema.noche .luna{display:none} .tema.noche .sol{display:inline}
 @media (max-width:1180px){
   .top{top:-2.6rem}
   .top .wrap{flex-wrap:wrap; height:auto; gap:0 .9rem}
@@ -324,7 +354,7 @@ h3 .ico{color:var(--agave); margin-right:.35rem}
 .social a{display:inline-flex; align-items:center; gap:.35rem}
 .pub .new{display:inline-block; font:600 .76rem/1 var(--display); background:var(--sun); color:#16252C; padding:.22rem .4rem; border-radius:5px; vertical-align:.12em; margin-left:.4rem}
 @media print{
-  .top,.graph,.filters,.lang,.cta,.quick{display:none}
+  .top,.graph,.filters,.lang,.tema,.cta,.quick{display:none}
   html{font-size:9.5pt} body{background:#fff; color:#000; line-height:1.4}
   .wrap{max-width:none; padding:0} .hero{padding:0 0 .6rem} section{padding:.9rem 0} .intro{margin-bottom:.8rem}
   h2,h3{break-after:avoid} .pub,.line,.proj li,.tl li,.cols li,.books p,.metrics tr,.prod div,.profiles a{break-inside:avoid}
@@ -382,6 +412,7 @@ address a{display:inline-block; min-height:24px}
       <a href="#perfiles"><span lang="en">Profiles</span></a>
       <a href="#contacto"><span lang="en">Contact</span></a>
     </nav>
+    <button type="button" class="tema" id="tema" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="luna" d="M20.5 14.3A8.7 8.7 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8z"/><g class="sol"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></g></svg></button>
     <span lang="en"><a class="lang" href="./" hreflang="es" lang="es-ES" aria-label="ES, leer esta página en español">ES</a></span>
   </div>
 </header>
@@ -441,8 +472,8 @@ address a{display:inline-block; min-height:24px}
         <tbody data-lista="indicadores">
           <tr><td><a href="https://www.webofscience.com/wos/author/rid/C-4922-2011"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg>Web of Science</a></td><td>46<small>Core Collection</small></td><td class="big">777</td><td class="big">13</td><td>100<small><span lang="en">total records</span></small></td><td><time datetime="2026-12-25"><span lang="en">25 Dec 2026</span></time></td></tr>
           <tr><td><a href="https://www.scopus.com/authid/detail.uri?authorId=6504753195"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg>Scopus</a></td><td>42</td><td class="big">975</td><td class="big">14</td><td>906<small><span lang="en">citing documents</span></small></td><td><time datetime="2026-12-24"><span lang="en">24 Dec 2026</span></time></td></tr>
-          <tr><td><a href="https://scholar.google.com/citations?user=01toA6kAAAAJ"><svg class="ico" aria-hidden="true"><use href="#i-quote"/></svg>Google Scholar</a></td><td>197<span class="dia"><span lang="en">24 Dec 2026</span></span></td><td class="big"><span lang="en">3,909</span></td><td class="big">26</td><td>50<small><span lang="en">i10-index</span></small></td><td><time datetime="2026-12-25"><span lang="en">25 Dec 2026</span></time></td></tr>
-          <tr><td><a href="https://openalex.org/authors/A5086168356"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>OpenAlex</a></td><td>175<small><span lang="en">works</span></small></td><td class="big"><span lang="en">2,283</span></td><td class="big">21</td><td>36<small><span lang="en">i10-index</span></small></td><td><time datetime="2026-12-30"><span lang="en">30 Dec 2026</span></time></td></tr>
+          <tr><td><a href="https://scholar.google.com/citations?user=01toA6kAAAAJ"><svg class="ico" aria-hidden="true"><use href="#i-quote"/></svg>Google Scholar</a></td><td>197</td><td class="big"><span lang="en">3,913</span></td><td class="big">26</td><td>50<small><span lang="en">i10-index</span></small></td><td><time datetime="2027-01-01"><span lang="en">1 Jan 2027</span></time></td></tr>
+          <tr><td><a href="https://openalex.org/authors/A5086168356"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>OpenAlex</a></td><td>175<small><span lang="en">works</span></small></td><td class="big"><span lang="en">2,287</span></td><td class="big">21</td><td>36<small><span lang="en">i10-index</span></small></td><td><time datetime="2027-01-01"><span lang="en">1 Jan 2027</span></time></td></tr>
           <tr><td><a href="https://www.researchgate.net/profile/Juan-Fernandez-Prados-2"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>ResearchGate</a></td><td>220</td><td class="big"><span lang="en">2,212</span></td><td class="big">21</td><td><span lang="en">110,483</span><small><span lang="en">reads</span></small></td><td><time datetime="2026-12-24"><span lang="en">24 Dec 2026</span></time></td></tr>
           <tr><td><a href="https://www.semanticscholar.org/author/113007102"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Semantic Scholar</a></td><td>62</td><td class="big">877</td><td class="big">13</td><td>59<small><span lang="en">influential citations</span></small></td><td><time datetime="2026-12-30"><span lang="en">30 Dec 2026</span></time></td></tr>
           <tr><td><a href="https://scite.ai/users/juan-sebastian-fernandez-prados-Pz0vQ/public"><svg class="ico" aria-hidden="true"><use href="#i-quote"/></svg>scite</a></td><td>35<small><span lang="en">with statements</span></small></td><td class="big">849<small><span lang="en">statements received</span></small></td><td><small><span lang="en">no h-index</span></small></td><td>29<small><span lang="en">supporting statements</span></small></td><td><time datetime="2026-12-30"><span lang="en">30 Dec 2026</span></time></td></tr>
@@ -459,7 +490,7 @@ address a{display:inline-block; min-height:24px}
       <div><dt data-cifra="riual.obras">46</dt><dd><svg class="ico" aria-hidden="true"><use href="#i-archive"/></svg><span lang="en">works in RiUAL, the UAL repository, with <span data-cifra="riual.descargas">15,131</span> downloads</span></dd></div>
       <div><dt data-cifra="orcid.revisiones">167</dt><dd><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span lang="en">verified peer reviews in ORCID, for <span data-cifra="orcid.revistas">54</span> journals</span></dd></div>
     </dl>
-    <p class="note"><span lang="en">Sources, retrieved on the date shown in each row: Web of Science researcher profile (ResearcherID C-4922-2011), Scopus author profile (6504753195), and Google Scholar, OpenAlex (A5086168356), ResearchGate, Semantic Scholar (113007102) and scite profiles. Since <span data-cifra="scholar.desde.anio">2021</span>, Google Scholar records <span data-cifra="scholar.desde.citas">2,236</span> citations and an h-index of <span data-cifra="scholar.desde.h">22</span>. The ResearchGate Research Interest Score is <span data-cifra="researchgate.interes">2,003</span>. OpenAlex counts works of every type, including datasets and chapters, and is not comparable with the other sources. scite counts in-text citation statements, not citing documents; its row adds up those of the DOIs listed in ORCID. The totals for articles, books, chapters, conference papers and projects come from my academic record (<span data-dia="produccion.fecha">26 Dec 2026</span>); downloads, from RiUAL (<span data-dia="riual.fecha">30 Dec 2026</span>), and reviews, from ORCID (<span data-dia="orcid.fecha">30 Dec 2026</span>), where those recorded by two sources are counted once.</span></p>
+    <p class="note"><span lang="en">Sources, retrieved on the date shown in each row: Web of Science researcher profile (ResearcherID C-4922-2011), Scopus author profile (6504753195), and Google Scholar, OpenAlex (A5086168356), ResearchGate, Semantic Scholar (113007102) and scite profiles. Since <span data-cifra="scholar.desde.anio">2022</span>, Google Scholar records <span data-cifra="scholar.desde.citas">2,240</span> citations and an h-index of <span data-cifra="scholar.desde.h">22</span>. The ResearchGate Research Interest Score is <span data-cifra="researchgate.interes">2,003</span>. OpenAlex counts works of every type, including datasets and chapters, and is not comparable with the other sources. scite counts in-text citation statements, not citing documents; its row adds up those of the DOIs listed in ORCID. The totals for articles, books, chapters, conference papers and projects come from my academic record (<span data-dia="produccion.fecha">26 Dec 2026</span>); downloads, from RiUAL (<span data-dia="riual.fecha">30 Dec 2026</span>), and reviews, from ORCID (<span data-dia="orcid.fecha">1 Jan 2027</span>), where those recorded by two sources are counted once.</span></p>
   </div>
 </section>
 
@@ -539,12 +570,6 @@ address a{display:inline-block; min-height:24px}
         <p>Fernández-Prados, J. S., &amp; González Martín, B. (2026). Almería. <span lang="en">In</span> <i lang="es-ES">VI Informe. Observatorio de Desigualdad de Andalucía</i>. Editorial Universidad de Sevilla. <span lang="en">Book DOI:</span> <a class="doi" href="https://doi.org/10.12795/informes_11">doi.org/10.12795/informes_11</a></p>
         <p>Fernández-Prados, J. S. (2026). <span lang="es-ES">Ciberactivismo y cibermovimientos sociales</span>. <span lang="en">In</span> <i lang="es-ES">Diez años de CIENCIAjazz</i>. Editorial Universidad de Almería. <a class="doi" href="https://doi.org/10.5281/zenodo.25405570">doi.org/10.5281/zenodo.25405570</a> · <a class="doi oa" href="https://hdl.handle.net/10835/27164"><span lang="en">Open-access text</span></a></p>
         <p>Fernández-Prados, J. S., &amp; González Martín, B. (2026). <span lang="es-ES">Roquetas de Mar</span>. <span lang="en">In</span> <i lang="es-ES">VI Informe. Observatorio de Desigualdad de Andalucía</i>. Editorial Universidad de Sevilla. <span lang="en">Book DOI:</span> <a class="doi" href="https://doi.org/10.12795/informes_11">doi.org/10.12795/informes_11</a></p>
-        <p>Fernández-Prados, J. S., &amp; Lozano-Díaz, A. (2025). <span lang="es-ES">Análisis de los retos éticos y sesgos de género en la inteligencia artificial generativa</span>. <span lang="en">In</span> <i lang="es-ES">Medios y sociedad en transformación: Desafíos y narrativas de poder</i>. ESIC Editorial.</p>
-        <p>Fernández-Prados, J. S. (2025). <span lang="es-ES">Desigualdades sociales urbanas en Almería</span>. <span lang="en">In</span> <i lang="es-ES">V Informe del Observatorio de la Desigualdad de Andalucía</i>. Observatorio de la Desigualdad de Andalucía / Editorial Universidad de Sevilla. <span lang="en">Book DOI:</span> <a class="doi" href="https://doi.org/10.12795/informes_4">doi.org/10.12795/informes_4</a></p>
-        <p>Fernández-Prados, J. S., Latorre Martínez, R., Correa Blázquez, M., Martín Palomo, M. T., &amp; Muñoz Terrón, J. M. (2025). <span lang="es-ES">Inteligencia artificial en la sanidad europea: Percepciones de riesgo y desafíos regulatorios</span>. <span lang="en">In</span> <i lang="es-ES">Inclusión digital: Investigación, estrategias y respuestas desde la acción, la educación y las políticas públicas</i>. Dykinson. <span lang="en">Book DOI:</span> <a class="doi" href="https://doi.org/10.14679/4509">doi.org/10.14679/4509</a></p>
-        <p>Fernández-Prados, J. S., &amp; Asensio Pastor, M. I. (2025). <span lang="es-ES">La defensa de los derechos de la infancia en conflicto: El caso de la infancia y la educación en Palestina</span>. <span lang="en">In</span> <i lang="es-ES">Creciendo con sostenibilidad: Infancia, adolescencia y desarrollo integral</i>. Editorial Universitat Politècnica de València (edUPV). <span lang="en">Book DOI:</span> <a class="doi" href="https://doi.org/10.4995/IA.2025.623001">doi.org/10.4995/IA.2025.623001</a></p>
-        <p>Fernández-Prados, J. S. (2025). Prólogo. <span lang="en">In</span> <i lang="es-ES">Historia y devenir de la sociología andaluza</i>. Editorial Comares.</p>
-        <p>Correa Blázquez, M., Latorre Martínez, R., Martín Palomo, M. T., Lupión Lorente, M., Martínez Cortés, M. C., del Águila Martín, E., Fernández-Prados, J. S., &amp; Muñoz Terrón, J. M. (2025). <span lang="es-ES">Tecnocuidados en el entorno del smarthome con personas con daño cerebral sobrevenido</span>. <span lang="en">In</span> <i lang="es-ES">Inclusión digital: Investigación, estrategias y respuestas desde la acción, la educación y las políticas públicas</i>. Dykinson. <span lang="en">Book DOI:</span> <a class="doi" href="https://doi.org/10.14679/4509">doi.org/10.14679/4509</a></p>
       </div>
     </div>
     <div class="data" id="libros">
@@ -651,12 +676,12 @@ address a{display:inline-block; min-height:24px}
       <div>
         <h3><span lang="en">ASE. Algorithms, Society and Evidence</span></h3>
         <p><span lang="en">Daily observatory on artificial intelligence and society: an automated edition with AI-written summaries, a library, a survey directory and tools for the classroom.</span></p>
-        <a href="https://www.ase.es/">www.ase.es</a> <small><span lang="en">Latest edition: <span data-dia="webs.ase">30 Dec 2026</span></span></small>
+        <a href="https://www.ase.es/">www.ase.es</a> <small><span lang="en">Latest edition: <span data-dia="webs.ase">1 Jan 2027</span></span></small>
       </div>
       <div>
         <h3><span lang="en">Petition Observatory</span></h3>
         <p><span lang="en">Bilingual observatory of online petitions by country, topic and platform, with classroom sessions and academic literature on cyberactivism.</span></p>
-        <a href="https://www.ciberactivismo.es/">www.ciberactivismo.es</a> <small><span lang="en">Last updated: <span data-dia="webs.ciberactivismo">30 Dec 2026</span></span></small>
+        <a href="https://www.ciberactivismo.es/">www.ciberactivismo.es</a> <small><span lang="en">Last updated: <span data-dia="webs.ciberactivismo">1 Jan 2027</span></span></small>
       </div>
       <div>
         <h3><span lang="en">Algorithmic Citizenship</span></h3>
@@ -726,7 +751,7 @@ address a{display:inline-block; min-height:24px}
         <ul lang="en">
           <li>ANECA advisory committees: six-year research periods (2023) and accreditation (2024).</li>
           <li>Reviewer of 22 R&amp;D projects for the Spanish Ministry of Science (2008-2022).</li>
-          <li>Reviewer of at least 100 articles, over 60 in JCR journals; ORCID records <span data-cifra="orcid.revisiones">167</span> verified reviews for <span data-cifra="orcid.revistas">54</span> journals (<span data-dia="orcid.fecha">30 Dec 2026</span>).</li>
+          <li>Reviewer of at least 100 articles, over 60 in JCR journals; ORCID records <span data-cifra="orcid.revisiones">167</span> verified reviews for <span data-cifra="orcid.revistas">54</span> journals (<span data-dia="orcid.fecha">1 Jan 2027</span>).</li>
           <li>37 doctoral examination panels (6 as chair) and 9 selection panels for university teaching posts.</li>
           <li>Member since 2002 of the SEJ-419 research group, Indalo Group of Applied Sociology (GISA; “Sección Sociología” until 2021), and its principal investigator in 2019-2022.</li><li>Member of the CEMyRI Steering Committee since 2015.</li>
           <li>Member of ISA RC23 and WG10 Digital Sociology, and of FES CI23.</li>
@@ -804,8 +829,8 @@ address a{display:inline-block; min-height:24px}
 <footer>
   <div class="wrap">
     <span>© Juan Sebastián Fernández-Prados</span>
-    <span data-trozo="fecha"><span lang="en">Updated <span data-dia="ultima">30 Dec 2026</span></span></span>
-    <span class="priv"><span lang="en">No cookies. The page requests its latest version from GitHub (jsprados.github.io) and counts visits with GoatCounter. Both receive your IP address; GoatCounter states that it does not store it.</span></span>
+    <span data-trozo="fecha"><span lang="en">Updated <span data-dia="ultima">1 Jan 2027</span></span></span>
+    <span class="priv"><span lang="en">No cookies. The page requests its latest version from GitHub (jsprados.github.io) and counts visits with GoatCounter. Both receive your IP address; GoatCounter states that it does not store it. The background you choose is stored only in your browser.</span></span>
     <span id="visits" hidden><span lang="en">Visits: <b></b>. Counted with GoatCounter, which collects no personally identifiable data.</span></span>
   </div>
 </footer>

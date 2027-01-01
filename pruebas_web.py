@@ -171,7 +171,10 @@ class Pagina(unittest.TestCase):
             guiones = " ".join(n.texto() for n in nodos if n.tag == "script" and "type" not in n.attrs)
             self.assertLessEqual(set(re.findall(r"https?://([\w.-]+)", guiones)), SERVICIOS)
             self.assertNotRegex(pagina, r"url\(\s*[\"']?(https?:)?//|@import")
-            self.assertNotRegex(guiones, r"(inner|outer)HTML\s*\+?=[^=]|insertAdjacentHTML|document\.write|\beval\(|document\.cookie|localStorage")
+            self.assertNotRegex(guiones, r"(inner|outer)HTML\s*\+?=[^=]|insertAdjacentHTML|document\.write|\beval\(|document\.cookie|sessionStorage")
+            # lo único que se guarda en el navegador de quien lee es el fondo que elija
+            self.assertEqual(set(re.findall(r"localStorage\b[^;]*?\((\w+|\"[^\"]*\")", guiones)), {"K"})
+            self.assertEqual(guiones.count('K = "fondo"'), 1)
 
     def test_datos_personales(self):
         for pagina, _ in self.cada():
