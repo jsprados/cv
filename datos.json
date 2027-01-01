@@ -36,19 +36,16 @@
     },
     "scholar": {
       "documentos": 197,
-      "citas": 3909,
+      "citas": 3913,
       "h": 26,
       "otros": 50,
       "desde": {
-        "anio": 2021,
-        "citas": 2236,
+        "anio": 2022,
+        "citas": 2240,
         "h": 22
       },
-      "fecha": "2026-12-25",
-      "via": "a mano",
-      "fechas": {
-        "documentos": "2026-12-24"
-      }
+      "fecha": "2027-01-01",
+      "via": "programa"
     },
     "openalex": {
       "documentos": 175,
