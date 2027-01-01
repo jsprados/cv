@@ -60,6 +60,7 @@ Cada día, `comparar.py` mira si lo publicado es lo de `web/` y lo cuenta en Act
 ## Ficheros
 
 - `web/`: la página. `web/index-en.html` no se edita.
+- `web/icono.svg` es el original de `web/favicon.ico` y de `web/apple-touch-icon.png`. El botón de fondo claro u oscuro va en la cabecera de `web/index.html`, y lo elegido se guarda solo en el navegador de quien lee. Los iconos y el botón no viajan desde la copia maestra: hay que subirlos a la UAL.
 - `datos.json`: lo leído en las fuentes y lo que se cambia a mano. `estado.json`: lo que recuerdan `vigilar.py` y `comparar.py`.
 - `actualizar.py` lee las fuentes; `montar.py` escribe los datos en la página; `ingles.py` genera la inglesa; `vigilar.py` y `comparar.py` revisan.
 - `pruebas.py` y `pruebas_web.py`: sus comprobaciones. Nada necesita más que la biblioteca estándar de Python.
